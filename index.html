@@ -13,6 +13,7 @@
     <link id="appFavicon" rel="icon" type="image/png" href="https://i.postimg.cc/j28pCqPk/20261116-201858-0000.png">
     <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="https://i.postimg.cc/j28pCqPk/20261116-201858-0000.png">
     <script>
+        // יוצר manifest דינמי לתמיכה בהתקנה כאפליקציה על מסך הבית
         (function() {
             const appIconUrl = "https://i.postimg.cc/j28pCqPk/20261116-201858-0000.png";
             const manifestData = {
@@ -70,7 +71,23 @@
         ::-webkit-scrollbar-track { background: #07111e; }
         ::-webkit-scrollbar-thumb { background: #FFD700; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #e5c100; }
-        
+
+        /* התאמה ייעודית לתפריט "עוד במכבי" במובייל כדי שלא ייחתך או ייצא מגבולות המסך */
+        @media (max-width: 639px) {
+            #topMoreDropdown {
+                position: fixed !important;
+                top: auto !important;
+                bottom: 16px !important;
+                left: 50% !important;
+                transform: translateX(-50%) !important;
+                width: min(92vw, 360px) !important;
+                max-height: 70vh;
+                overflow-y: auto;
+                z-index: 999 !important;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85) !important;
+            }
+        }
+
         #toastContainer {
             position: fixed;
             bottom: 20px;
@@ -140,21 +157,25 @@
             </div>
 
             <!-- סרגל הניווט העליון הראשי -->
-            <div id="topNavbarMenu" class="flex items-center bg-[#07111e] p-1 rounded-xl border border-gray-700 shadow-inner flex-wrap relative">
-                <button onclick="filterDepartment('all')" id="btn-dept-all" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-macBlue text-white shadow transition-all cursor-pointer">הכל</button>
-                <button onclick="filterDepartment('articles')" id="btn-dept-articles" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">כתבות</button>
-                <button onclick="filterDepartment('football')" id="btn-dept-football" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">כדורגל</button>
-                <button onclick="filterDepartment('basketball')" id="btn-dept-basketball" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">כדורסל</button>
-                <button onclick="filterDepartment('matchzone')" id="btn-dept-matchzone" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer">🏟️ איזור המשחק</button>
-                <button onclick="filterDepartment('loyalty')" id="btn-dept-loyalty" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer">🏆 מועדון הפרסים</button>
-                <button onclick="filterDepartment('social')" id="btn-dept-social" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">הפינה החברתית</button>
-                <button onclick="filterDepartment('highlights')" id="btn-dept-highlights" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">תקצירים</button>
-                <button onclick="filterDepartment('polls')" id="btn-dept-polls" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">סקרים</button>
-                <button onclick="filterDepartment('tables')" id="btn-dept-tables" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">משחקים וטבלאות</button>
-                <button onclick="filterDepartment('roster')" id="btn-dept-roster" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer">סגל שחקנים</button>
-                <div class="relative">
-                    <button onclick="toggleTopMoreMenu(event)" id="btn-dept-more" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer flex items-center gap-1">✨ עוד במכבי ▾</button>
-                    <div id="topMoreDropdown" class="hidden absolute left-0 mt-2 w-56 bg-[#0a192f] border border-macYellow/50 rounded-2xl shadow-2xl py-2 z-50 flex-col">
+            <div id="topNavbarMenu" class="flex items-center gap-1 bg-[#07111e] p-1 rounded-xl border border-gray-700 shadow-inner flex-wrap relative">
+                <button onclick="filterDepartment('all')" id="btn-dept-all" class="px-3 py-1.5 rounded-lg text-sm font-bold bg-macBlue text-white shadow transition-all cursor-pointer whitespace-nowrap shrink-0">הכל</button>
+                <button onclick="filterDepartment('articles')" id="btn-dept-articles" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">כתבות</button>
+                <button onclick="filterDepartment('football')" id="btn-dept-football" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">כדורגל</button>
+                <button onclick="filterDepartment('basketball')" id="btn-dept-basketball" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">כדורסל</button>
+                <button onclick="filterDepartment('matchzone')" id="btn-dept-matchzone" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">🏟️ איזור המשחק</button>
+                <button onclick="filterDepartment('loyalty')" id="btn-dept-loyalty" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">🏆 מועדון הפרסים</button>
+                <button onclick="filterDepartment('social')" id="btn-dept-social" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">הפינה החברתית</button>
+                <button onclick="filterDepartment('highlights')" id="btn-dept-highlights" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">תקצירים</button>
+                <button onclick="filterDepartment('polls')" id="btn-dept-polls" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">סקרים</button>
+                <button onclick="filterDepartment('tables')" id="btn-dept-tables" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">משחקים וטבלאות</button>
+                <button onclick="filterDepartment('roster')" id="btn-dept-roster" class="px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0">סגל שחקנים</button>
+                <div class="relative shrink-0">
+                    <button type="button" onclick="toggleTopMoreMenu(event)" id="btn-dept-more" class="px-3 py-1.5 rounded-lg text-sm font-bold text-macYellow hover:text-white transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shrink-0">✨ עוד במכבי ▾</button>
+                    <div id="topMoreDropdown" class="hidden absolute sm:left-0 mt-2 w-60 sm:w-56 bg-[#0a192f] border border-macYellow/50 rounded-2xl shadow-2xl py-2 z-50 flex-col">
+                        <div class="sm:hidden flex justify-between items-center px-4 pb-2 mb-1 border-b border-gray-800">
+                            <span class="text-xs font-black text-macYellow">✨ עוד במכבי</span>
+                            <button type="button" onclick="closeTopMoreMenu()" class="text-gray-400 hover:text-white text-sm font-bold">✕</button>
+                        </div>
                         <button onclick="filterDepartment('loyalty'); closeTopMoreMenu();" class="text-right px-4 py-2 text-xs font-bold text-macYellow hover:bg-macBlue transition-all cursor-pointer">🏆 מועדון הנאמנות ופרס החודש</button>
                         <button onclick="filterDepartment('halloffame'); closeTopMoreMenu();" id="btn-dept-halloffame" class="text-right px-4 py-2 text-xs font-bold text-gray-200 hover:bg-macBlue hover:text-macYellow transition-all cursor-pointer">🏆 היכל התהילה</button>
                         <button onclick="filterDepartment('matchzone'); closeTopMoreMenu();" class="text-right px-4 py-2 text-xs font-bold text-gray-200 hover:bg-macBlue hover:text-macYellow transition-all cursor-pointer">🏟️ איזור המשחק וסימולטור AI</button>
@@ -740,14 +761,18 @@
         </div>
     </div>
 
-    <!-- מודל פירוט סטטיסטיקה לשחקן -->
+    <!-- מודל פירוט סטטיסטיקה לשחקן (תמונה מלאה ברוחב המודל ללא חיתוך) -->
     <div id="playerStatsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-[170] hidden items-center justify-center p-4">
-        <div class="bg-[#0b192c] border border-gray-700 rounded-2xl max-w-md w-full p-6 shadow-2xl relative text-center max-h-[90vh] overflow-y-auto">
-            <button onclick="closePlayerStatsModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-xl cursor-pointer">✕</button>
-            <img id="modalPlayerImage" src="" class="w-40 h-48 rounded-2xl object-cover border-4 border-macYellow mx-auto mb-4 shadow-xl bg-[#07111e]">
-            <h3 id="modalPlayerName" class="text-xl font-bold text-white mb-1"></h3>
-            <p id="modalPlayerNumber" class="text-xs text-macYellow font-semibold mb-4"></p>
-            <div id="modalPlayerStatsContainer" class="space-y-3 bg-[#07111e] p-4 rounded-xl border border-gray-800 text-right"></div>
+        <div class="bg-[#0b192c] border border-gray-700 rounded-2xl max-w-md w-full shadow-2xl relative text-center max-h-[90vh] overflow-y-auto overflow-x-hidden">
+            <button onclick="closePlayerStatsModal()" class="absolute top-3 right-3 bg-black/70 hover:bg-red-600 text-white rounded-full w-8 h-8 flex items-center justify-center font-bold text-base z-10 transition-all cursor-pointer">✕</button>
+            <div class="w-full bg-[#002D62] border-b-4 border-macYellow flex items-center justify-center">
+                <img id="modalPlayerImage" src="" alt="" class="w-full h-auto max-h-80 object-contain block">
+            </div>
+            <div class="p-6">
+                <h3 id="modalPlayerName" class="text-xl font-bold text-white mb-1"></h3>
+                <p id="modalPlayerNumber" class="text-xs text-macYellow font-semibold mb-4"></p>
+                <div id="modalPlayerStatsContainer" class="space-y-3 bg-[#07111e] p-4 rounded-xl border border-gray-800 text-right"></div>
+            </div>
         </div>
     </div>
 
@@ -841,19 +866,21 @@
     </script>
 
     <script>
+        // מציג הודעת Toast קופצת בתחתית המסך ללא alert()
         function showToast(message, emoji = '👍') {
             const container = document.getElementById('toastContainer');
             const toast = document.createElement('div');
             toast.className = 'toast-message';
             toast.innerHTML = `<span class="text-xl">${emoji}</span> <span>${message}</span>`;
             container.appendChild(toast);
-            
+
             setTimeout(() => {
                 toast.classList.add('fadeOut');
                 toast.addEventListener('animationend', () => toast.remove());
             }, 3500);
         }
 
+        // מחזיר מזהה מצביע עקבי עבור המשתמש או המכשיר
         function getVoterId() {
             const logged = localStorage.getItem('mac_logged_user');
             if (logged) return 'user_' + logged;
@@ -865,6 +892,7 @@
             return anonId;
         }
 
+        // מעצב חותמת זמן חכמה בעברית
         function formatSmartTime(timestamp, fallbackStr) {
             if (!timestamp || isNaN(Number(timestamp))) {
                 if (fallbackStr && fallbackStr !== 'עכשיו') return fallbackStr;
@@ -892,6 +920,7 @@
             return `${dateStr} • ${clock}`;
         }
 
+        // מפעיל אפקט קונפטי צהוב-כחול והודעת נקודות
         function launchYellowBlueConfetti(pointsEarned, reasonText) {
             const colors = ['#FFD700', '#002D62', '#3B82F6', '#FACC15', '#FFFFFF'];
             for (let i = 0; i < 42; i++) {
@@ -911,6 +940,7 @@
             }
         }
 
+        // נתוני ברירת מחדל למועדון הנאמנות החודשי
         function getDefaultLoyaltyData() {
             const now = new Date();
             const monthNames = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
@@ -929,11 +959,34 @@
             let data = JSON.parse(localStorage.getItem('mac_loyalty_club') || 'null');
             if (!data || typeof data !== 'object') {
                 data = getDefaultLoyaltyData();
-                localStorage.setItem('mac_loyalty_club', JSON.stringify(data));
             }
             if (!data.scores || typeof data.scores !== 'object') data.scores = {};
             if (!data.userActions || typeof data.userActions !== 'object') data.userActions = {};
             if (!Array.isArray(data.winnersHistory)) data.winnersHistory = [];
+
+            // הסרת משתמשים בדויים / ראשוניים מטבלת המובילים כדי שתהיה ריקה לחלוטין
+            const fakeUsers = ['מכביסט_אמיתי', 'צהוב_בנשמה', 'היכל_מנורה', 'מכביסט אמיתי', 'צהוב בנשמה', 'היכל מנורה', 'יואב', 'יואב כהן', 'אורח', 'test', 'demo'];
+            let cleaned = false;
+            fakeUsers.forEach(fake => {
+                if (data.scores[fake] !== undefined) {
+                    delete data.scores[fake];
+                    cleaned = true;
+                }
+                if (data.userActions[fake] !== undefined) {
+                    delete data.userActions[fake];
+                    cleaned = true;
+                }
+            });
+            // ניקוי חד-פעמי של שאריות ראשוניות בטבלה כדי שטבלת המובילים תתחיל ריקה לגמרי
+            if (!localStorage.getItem('mac_loyalty_leaderboard_purged_v2')) {
+                data.scores = {};
+                data.userActions = {};
+                localStorage.setItem('mac_loyalty_leaderboard_purged_v2', 'true');
+                cleaned = true;
+            }
+            if (cleaned) {
+                localStorage.setItem('mac_loyalty_club', JSON.stringify(data));
+            }
             return data;
         }
 
@@ -954,11 +1007,14 @@
                 const snap = await getDoc(doc(window.db, "settings", "loyalty_club"));
                 if (snap.exists() && snap.data()) {
                     localStorage.setItem('mac_loyalty_club', JSON.stringify(snap.data()));
+                    const cleanedData = getLoyaltyData();
+                    await saveLoyaltyDataToCloud(cleanedData);
                     renderLoyaltyClubSection();
                 }
             } catch (e) {}
         }
 
+        // דוחס תמונות גדולות בעת העלאה מהמכשיר ושומר על איכות גבוהה
         function compressImageFile(file, maxWidth = 1920, quality = 0.96) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1031,7 +1087,13 @@
 
         async function awardLoyaltyPoints(actionKey, points, reasonText, customUser) {
             const user = customUser || getLoggedUser();
+            // רק משתמש רשום ומחובר לחשבון צובר נקודות ומקבל קונפטי
             if (!user) return false;
+            const allUsers = getAllRegisteredUsers();
+            if (!allUsers.includes(user)) {
+                allUsers.push(user);
+                localStorage.setItem('mac_all_users', JSON.stringify(allUsers));
+            }
             const data = getLoyaltyData();
             if (!Array.isArray(data.userActions[user])) data.userActions[user] = [];
             if (actionKey && data.userActions[user].includes(actionKey)) return false;
@@ -1043,6 +1105,22 @@
             return true;
         }
 
+        // איסוף צ'ק-אין יומי (+10 נקודות למשתמשים רשומים פעם ביום)
+        async function claimDailyCheckIn() {
+            const currentUser = getLoggedUser();
+            if (!currentUser) {
+                showToast('כדי לאסוף צ\'ק-אין יומי ולזכות בנקודות יש להירשם או להתחבר לחשבון!', '🔒');
+                openSettings();
+                return;
+            }
+            const todayKey = new Date().toISOString().slice(0, 10);
+            const actionKey = `daily_checkin_${todayKey}`;
+            const awarded = await awardLoyaltyPoints(actionKey, 10, 'צ\'ק-אין יומי במועדון');
+            if (!awarded) {
+                showToast('כבר אספת את הצ\'ק-אין היומי שלך להיום! חזור מחר לעוד +10 נקודות.', '✅');
+            }
+        }
+
         function renderLoyaltyClubSection() {
             const area = document.getElementById('loyaltyClubContainer');
             if (!area) return;
@@ -1050,6 +1128,8 @@
             const currentUser = getLoggedUser();
             const myPoints = currentUser ? (Number(data.scores[currentUser]) || 0) : 0;
             const myRank = getFanRankBadge(myPoints);
+            const todayKey = new Date().toISOString().slice(0, 10);
+            const hasCheckedInToday = currentUser && Array.isArray(data.userActions[currentUser]) && data.userActions[currentUser].includes(`daily_checkin_${todayKey}`);
 
             const sortedLeaderboard = Object.entries(data.scores || {})
                 .map(([username, pts]) => ({ username, pts: Number(pts) || 0 }))
@@ -1096,22 +1176,27 @@
 
                         <div class="bg-[#0f223d] border border-gray-700 rounded-2xl p-4 shadow-lg">
                             ${currentUser ? `
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <span class="text-xs text-gray-400">הכרטיס שלך במועדון:</span>
-                                        <h5 class="text-lg font-black text-white">${currentUser}</h5>
-                                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${myRank.cls}">${myRank.icon} ${myRank.title}</span>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <span class="text-xs text-gray-400">הכרטיס שלך במועדון:</span>
+                                            <h5 class="text-lg font-black text-white">${currentUser}</h5>
+                                            <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${myRank.cls}">${myRank.icon} ${myRank.title}</span>
+                                        </div>
+                                        <div class="text-center bg-[#07111e] border border-macYellow/50 px-4 py-2 rounded-xl">
+                                            <span class="block text-2xl font-black text-macYellow">${myPoints}</span>
+                                            <span class="text-[10px] text-gray-400 font-bold">נקודות החודש</span>
+                                        </div>
                                     </div>
-                                    <div class="text-center bg-[#07111e] border border-macYellow/50 px-4 py-2 rounded-xl">
-                                        <span class="block text-2xl font-black text-macYellow">${myPoints}</span>
-                                        <span class="text-[10px] text-gray-400 font-bold">נקודות החודש</span>
-                                    </div>
+                                    <button type="button" onclick="claimDailyCheckIn()" ${hasCheckedInToday ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs font-black shadow transition-all ${hasCheckedInToday ? 'bg-gray-800 border border-green-500/50 text-green-400 cursor-default' : 'bg-macYellow hover:bg-yellow-400 text-black cursor-pointer'}">
+                                        ${hasCheckedInToday ? '✅ צ\'ק-אין יומי נאסף להיום (+10 נק\')' : '📅 אסוף צ\'ק-אין יומי עכשיו (+10 נקודות)'}
+                                    </button>
                                 </div>
                             ` : `
                                 <div class="text-center py-3 space-y-2.5">
                                     <div class="text-2xl">🔒</div>
                                     <h5 class="text-sm font-black text-white">כדי להשתתף במועדון הנאמנות חובה להתחבר לחשבון</h5>
-                                    <p class="text-xs text-gray-300">התחבר או הירשם כדי שהנקודות והפעילות שלך יישמרו ותוכל לזכות בפרס החודשי!</p>
+                                    <p class="text-xs text-gray-300">התחבר או הירשם כדי לאסוף צ'ק-אין יומי, לצבור נקודות ולהיכנס לטבלת המובילים!</p>
                                     <button onclick="openSettings()" class="w-full bg-macYellow text-black py-2 rounded-xl text-xs font-black shadow cursor-pointer">🔑 התחבר / הירשם עכשיו</button>
                                 </div>
                             `}
@@ -1297,7 +1382,7 @@
             }
         }
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('#topNavbarMenu')) {
+            if (!e.target.closest('#topNavbarMenu') && !e.target.closest('#topMoreDropdown')) {
                 closeTopMoreMenu();
             }
         });
@@ -1340,12 +1425,12 @@
             ['all','articles','football','basketball','matchzone','loyalty','social','highlights','polls','tables','roster','halloffame','gallery','songs','ideas'].forEach(id => {
                 const b = document.getElementById(`btn-dept-${id}`);
                 if (b && ['all','articles','football','basketball','matchzone','loyalty','social','highlights','polls','tables','roster'].includes(id)) {
-                    b.className = "px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer";
+                    b.className = "px-3 py-1.5 rounded-lg text-sm font-bold text-gray-400 hover:text-white transition-all cursor-pointer whitespace-nowrap shrink-0";
                 }
             });
             const activeBtn = document.getElementById(`btn-dept-${dept}`);
             if(activeBtn && ['all','articles','football','basketball','matchzone','loyalty','social','highlights','polls','tables','roster'].includes(dept)) {
-                activeBtn.className = "px-3 py-1.5 rounded-lg text-sm font-bold bg-macBlue text-white shadow transition-all cursor-pointer";
+                activeBtn.className = "px-3 py-1.5 rounded-lg text-sm font-bold bg-macBlue text-white shadow transition-all cursor-pointer whitespace-nowrap shrink-0";
             }
 
             const socialSec = document.getElementById('socialSectionWrapper');
@@ -1844,10 +1929,23 @@
                         </div>
                         <h3 onclick="openArticleView('${art.firebaseId || art.id}')" class="text-lg font-bold text-white mb-2 line-clamp-2 cursor-pointer hover:text-macYellow">${art.title}</h3>
                         <p class="text-sm text-gray-400 line-clamp-3 mb-4 flex-grow">${art.content}</p>
-                        <div onclick="openArticleView('${art.firebaseId || art.id}')" class="text-xs text-macYellow font-semibold cursor-pointer">קרא עוד ←</div>
+                        <div class="flex justify-between items-center pt-2 border-t border-gray-800/80">
+                            <span onclick="openArticleView('${art.firebaseId || art.id}')" class="text-xs text-macYellow font-semibold cursor-pointer">קרא עוד ←</span>
+                            <button type="button" onclick="openStoryTemplateFromCard('${art.firebaseId || art.id}')" class="text-[11px] bg-gradient-to-r from-pink-600 to-yellow-500 text-white px-2.5 py-1 rounded-lg font-bold shadow hover:opacity-90 cursor-pointer">📸 תבנית סטורי</button>
+                        </div>
                     </div>
                 </div>
             `).join('');
+        }
+
+        // פותח את תבנית הסטורי לאינסטגרם ישירות מכרטיס הכתבה
+        function openStoryTemplateFromCard(identifier) {
+            const articles = JSON.parse(localStorage.getItem('mac_articles') || '[]');
+            const art = articles.find(a => String(a.id) === String(identifier) || a.firebaseId === identifier);
+            if (!art) return;
+            currentArticleId = art.id;
+            currentArticleFirebaseId = art.firebaseId || art.id;
+            shareArticleInstagramStory(art);
         }
 
         let currentArticleId = null;
@@ -2007,12 +2105,15 @@
             return deepLink;
         }
 
-        async function shareArticleInstagramStory() {
-            const title = document.getElementById('viewArtTitle')?.innerText || 'מכבי ניוז';
-            const author = document.getElementById('viewArtAuthor')?.innerText || 'מערכת מכבי ניוז';
-            const dept = document.getElementById('viewArtDept')?.innerText || 'מכבי תל אביב';
-            const content = document.getElementById('viewArtContent')?.innerText || '';
-            const imgSrc = document.getElementById('viewArtImage')?.src || '';
+        // מייצר תבנית סטורי מעוצבת לאינסטגרם (1080x1920) עם הגנת CORS מלאה לתמונות חיצוניות
+        async function shareArticleInstagramStory(directArticleObj = null) {
+            const title = directArticleObj ? directArticleObj.title : (document.getElementById('viewArtTitle')?.innerText || 'מכבי ניוז');
+            const author = directArticleObj ? directArticleObj.author : (document.getElementById('viewArtAuthor')?.innerText || 'מערכת מכבי ניוז');
+            const dept = directArticleObj
+                ? (directArticleObj.dept === 'football' ? 'כדורגל' : 'כדורסל')
+                : (document.getElementById('viewArtDept')?.innerText || 'מכבי תל אביב');
+            const content = directArticleObj ? directArticleObj.content : (document.getElementById('viewArtContent')?.innerText || '');
+            const imgSrc = directArticleObj ? (directArticleObj.image || '') : (document.getElementById('viewArtImage')?.src || '');
 
             copyCurrentArticleDeepLink();
             showToast('מייצר תבנית סטורי מעוצבת לאינסטגרם...', '🎨');
@@ -2042,36 +2143,63 @@
             ctx.font = '700 32px Heebo, sans-serif';
             ctx.fillText(`מבזק ${dept} • הבית של אוהדי מכבי`, 540, 190);
 
-            await new Promise((resolve) => {
-                const artImg = new Image();
-                artImg.crossOrigin = 'anonymous';
-                artImg.onload = () => {
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.roundRect(80, 240, 920, 620, 36);
-                    ctx.clip();
-                    ctx.drawImage(artImg, 80, 240, 920, 620);
-                    ctx.restore();
-                    ctx.strokeStyle = '#FFD700';
-                    ctx.lineWidth = 6;
-                    ctx.beginPath();
-                    ctx.roundRect(80, 240, 920, 620, 36);
-                    ctx.stroke();
-                    resolve();
-                };
-                artImg.onerror = () => {
-                    ctx.fillStyle = '#0f223d';
-                    ctx.fillRect(80, 240, 920, 620);
-                    ctx.strokeStyle = '#FFD700';
-                    ctx.lineWidth = 6;
-                    ctx.strokeRect(80, 240, 920, 620);
-                    ctx.fillStyle = '#FFD700';
-                    ctx.font = '900 72px Heebo, sans-serif';
-                    ctx.fillText('💛💙 מכבי ניוז', 540, 560);
-                    resolve();
-                };
-                artImg.src = imgSrc;
-            });
+            const drawFallbackArtwork = () => {
+                const boxGrad = ctx.createLinearGradient(80, 240, 1000, 860);
+                boxGrad.addColorStop(0, '#002D62');
+                boxGrad.addColorStop(1, '#0f223d');
+                ctx.fillStyle = boxGrad;
+                ctx.beginPath();
+                ctx.roundRect(80, 240, 920, 620, 36);
+                ctx.fill();
+                ctx.strokeStyle = '#FFD700';
+                ctx.lineWidth = 6;
+                ctx.beginPath();
+                ctx.roundRect(80, 240, 920, 620, 36);
+                ctx.stroke();
+                ctx.fillStyle = '#FFD700';
+                ctx.font = '900 72px Heebo, sans-serif';
+                ctx.fillText('💛💙 מכבי ניוז', 540, 520);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '700 36px Heebo, sans-serif';
+                ctx.fillText('הבית של אוהדי מכבי תל אביב', 540, 595);
+            };
+
+            if (imgSrc) {
+                await new Promise((resolve) => {
+                    const artImg = new Image();
+                    artImg.crossOrigin = 'anonymous';
+                    const timer = setTimeout(() => { drawFallbackArtwork(); resolve(); }, 3500);
+                    artImg.onload = () => {
+                        clearTimeout(timer);
+                        try {
+                            ctx.save();
+                            ctx.beginPath();
+                            ctx.roundRect(80, 240, 920, 620, 36);
+                            ctx.clip();
+                            ctx.drawImage(artImg, 80, 240, 920, 620);
+                            ctx.restore();
+                            ctx.strokeStyle = '#FFD700';
+                            ctx.lineWidth = 6;
+                            ctx.beginPath();
+                            ctx.roundRect(80, 240, 920, 620, 36);
+                            ctx.stroke();
+                            // בדיקה שהקנבס לא נחסם ע"י CORS
+                            canvas.toDataURL('image/png');
+                        } catch (corsErr) {
+                            drawFallbackArtwork();
+                        }
+                        resolve();
+                    };
+                    artImg.onerror = () => {
+                        clearTimeout(timer);
+                        drawFallbackArtwork();
+                        resolve();
+                    };
+                    artImg.src = imgSrc;
+                });
+            } else {
+                drawFallbackArtwork();
+            }
 
             ctx.fillStyle = 'rgba(15, 34, 61, 0.92)';
             ctx.beginPath();
@@ -3469,23 +3597,25 @@
             loadRoster();
         }
 
+        // מחזיר סגל ברירת מחדל מלא עם תמונות ברורות לכדורסל ולכדורגל
         function getDefaultRoster(sport) {
             if (sport === 'basketball') {
                 return [
-                    { id: 1, name: 'רומן סורקין', number: '9', pos: 'סנטר / פורוורד', appearances: 28, euroPts: '13.4', euroReb: '5.8', euroAst: '1.2', winnerPts: '15.2', winnerReb: '6.9', winnerAst: '1.5', image: 'https://placehold.co/300x360/002D62/FFD700?text=Sorkin+%239' },
-                    { id: 2, name: 'ג\'יילן הורד', number: '1', pos: 'פורוורד', appearances: 28, euroPts: '14.8', euroReb: '5.4', euroAst: '1.6', winnerPts: '14.1', winnerReb: '6.1', winnerAst: '1.8', image: 'https://placehold.co/300x360/002D62/FFD700?text=Hoard+%231' },
-                    { id: 3, name: 'ים מדר', number: '26', pos: 'רכז', appearances: 24, euroPts: '11.2', euroReb: '2.4', euroAst: '4.8', winnerPts: '13.5', winnerReb: '2.9', winnerAst: '5.6', image: 'https://placehold.co/300x360/002D62/FFD700?text=Madar+%2326' },
-                    { id: 4, name: 'בונזי קולסון', number: '50', pos: 'פורוורד', appearances: 27, euroPts: '12.9', euroReb: '5.1', euroAst: '1.3', winnerPts: '13.8', winnerReb: '5.5', winnerAst: '1.6', image: 'https://placehold.co/300x360/002D62/FFD700?text=Colson+%2350' }
+                    { id: 1, name: 'רומן סורקין', number: '9', pos: 'סנטר / פורוורד', appearances: 28, euroPts: '13.4', euroReb: '5.8', euroAst: '1.2', winnerPts: '15.2', winnerReb: '6.9', winnerAst: '1.5', image: 'https://placehold.co/600x450/002D62/FFD700?text=9' },
+                    { id: 2, name: 'ג\'יילן הורד', number: '1', pos: 'פורוורד', appearances: 28, euroPts: '14.8', euroReb: '5.4', euroAst: '1.6', winnerPts: '14.1', winnerReb: '6.1', winnerAst: '1.8', image: 'https://placehold.co/600x450/002D62/FFD700?text=1' },
+                    { id: 3, name: 'ים מדר', number: '26', pos: 'רכז', appearances: 24, euroPts: '11.2', euroReb: '2.4', euroAst: '4.8', winnerPts: '13.5', winnerReb: '2.9', winnerAst: '5.6', image: 'https://placehold.co/600x450/002D62/FFD700?text=26' },
+                    { id: 4, name: 'בונזי קולסון', number: '50', pos: 'פורוורד', appearances: 27, euroPts: '12.9', euroReb: '5.1', euroAst: '1.3', winnerPts: '13.8', winnerReb: '5.5', winnerAst: '1.6', image: 'https://placehold.co/600x450/002D62/FFD700?text=50' }
                 ];
             }
             return [
-                { id: 101, name: 'דור פרץ', number: '42', pos: 'קשר מרכזי', appearances: 22, goals: 11, assists: 3, yellowCards: 2, image: 'https://placehold.co/300x360/002D62/FFD700?text=Peretz+%2342' },
-                { id: 102, name: 'גבי קניקובסקי', number: '16', pos: 'קשר התקפי', appearances: 22, goals: 4, assists: 7, yellowCards: 1, image: 'https://placehold.co/300x360/002D62/FFD700?text=Gabi+%2316' },
-                { id: 103, name: 'אושר דוידה', number: '77', pos: 'כנף ימין', appearances: 21, goals: 6, assists: 5, yellowCards: 2, image: 'https://placehold.co/300x360/002D62/FFD700?text=Davida+%2377' },
-                { id: 104, name: 'אופק מליקה', number: '1', pos: 'שוער', appearances: 18, goals: 0, assists: 0, yellowCards: 1, image: 'https://placehold.co/300x360/002D62/FFD700?text=Melika+%231' }
+                { id: 101, name: 'דור פרץ', number: '42', pos: 'קשר מרכזי', appearances: 22, goals: 11, assists: 3, yellowCards: 2, image: 'https://placehold.co/600x450/002D62/FFD700?text=42' },
+                { id: 102, name: 'גבי קניקובסקי', number: '16', pos: 'קשר התקפי', appearances: 22, goals: 4, assists: 7, yellowCards: 1, image: 'https://placehold.co/600x450/002D62/FFD700?text=16' },
+                { id: 103, name: 'אושר דוידה', number: '77', pos: 'כנף ימין', appearances: 21, goals: 6, assists: 5, yellowCards: 2, image: 'https://placehold.co/600x450/002D62/FFD700?text=77' },
+                { id: 104, name: 'אופק מליקה', number: '1', pos: 'שוער', appearances: 18, goals: 0, assists: 0, yellowCards: 1, image: 'https://placehold.co/600x450/002D62/FFD700?text=1' }
             ];
         }
 
+        // טוען ומציג את סגל השחקנים עם תמונות מלאות ברוחב הכרטיס ללא חיתוך
         async function loadRoster() {
             const grid = document.getElementById('rosterGrid');
             if (!grid) return;
@@ -3510,19 +3640,23 @@
             }
             grid.innerHTML = roster.map((p, idx) => {
                 const playerId = p.id !== undefined ? p.id : idx;
+                const fallbackImg = `https://placehold.co/600x420/002D62/FFD700?text=${encodeURIComponent(p.name || 'Maccabi')}`;
+                const playerImg = p.image && p.image.trim() !== '' ? p.image : fallbackImg;
                 const quickStat = currentRosterSport === 'basketball'
                     ? `יורוליג: ${p.euroPts || '0'} נק' • ווינר: ${p.winnerPts || '0'} נק'`
                     : `הופעות: ${p.appearances || 0} • שערים: ${p.goals || 0} • בישולים: ${p.assists || 0}`;
                 return `
-                    <div onclick="openPlayerStatsModal('${currentRosterSport}', '${playerId}')" class="bg-[#0f223d] border border-macYellow/50 hover:border-macYellow rounded-2xl p-3 text-center cursor-pointer transition-all hover:scale-[1.02] shadow-lg flex flex-col">
-                        <img src="${p.image || 'https://placehold.co/300x360/002D62/FFD700?text=Maccabi'}" class="w-full h-44 object-cover object-top rounded-xl mb-2 bg-[#07111e]" onerror="this.src='https://placehold.co/300x360/002D62/FFD700?text=Maccabi'">
-                        <div>
-                            <span class="bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded">#${p.number || '0'}</span>
-                            ${p.pos ? `<span class="text-[11px] text-gray-300 mr-1">${p.pos}</span>` : ''}
+                    <div onclick="openPlayerStatsModal('${currentRosterSport}', '${playerId}')" class="bg-[#0f223d] border border-macYellow/50 hover:border-macYellow rounded-2xl overflow-hidden text-center cursor-pointer transition-all hover:scale-[1.02] shadow-lg flex flex-col">
+                        <img src="${playerImg}" alt="${p.name}" class="w-full h-auto max-h-64 object-contain bg-[#07111e]" onerror="this.onerror=null; this.src='${fallbackImg}'">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <div>
+                                <span class="bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded">#${p.number || '0'}</span>
+                                ${p.pos ? `<span class="text-[11px] text-gray-300 mr-1">${p.pos}</span>` : ''}
+                            </div>
+                            <h4 class="text-white font-bold mt-1.5">${p.name}</h4>
+                            <p class="text-[11px] text-macYellow font-semibold mt-1">${quickStat}</p>
+                            <span class="mt-auto pt-2 text-[10px] bg-[#07111e] border border-gray-700 text-gray-300 py-1 rounded-lg">📊 לחץ לפירוט סטטיסטיקות</span>
                         </div>
-                        <h4 class="text-white font-bold mt-1.5">${p.name}</h4>
-                        <p class="text-[11px] text-macYellow font-semibold mt-1">${quickStat}</p>
-                        <span class="mt-2 text-[10px] bg-[#07111e] border border-gray-700 text-gray-300 py-1 rounded-lg">📊 לחץ לפירוט סטטיסטיקות</span>
                     </div>
                 `;
             }).join('');
@@ -3534,7 +3668,10 @@
             const p = roster.find((item, idx) => String(item.id !== undefined ? item.id : idx) === String(playerId));
             if (!p) return;
 
-            document.getElementById('modalPlayerImage').src = p.image || 'https://placehold.co/300x360/002D62/FFD700?text=Maccabi';
+            const fallbackImg = `https://placehold.co/600x450/002D62/FFD700?text=${encodeURIComponent(p.number || 'M')}`;
+            const modalImgEl = document.getElementById('modalPlayerImage');
+            modalImgEl.onerror = function() { this.onerror = null; this.src = fallbackImg; };
+            modalImgEl.src = p.image && p.image.trim() !== '' ? p.image : fallbackImg;
             document.getElementById('modalPlayerName').innerText = p.name;
             document.getElementById('modalPlayerNumber').innerText = `חולצה #${p.number || '-'} • ${p.pos || (sport === 'basketball' ? 'שחקן כדורסל' : 'שחקן כדורגל')}`;
 
@@ -3599,7 +3736,213 @@
             }
         }
 
+        // מוסיף שחקן חדש לסגל ומסנכרן ל-localStorage ול-Firestore
+        async function submitAdminRosterPlayer(e) {
+            e.preventDefault();
+            const sport = adminRosterActiveSport;
+            const key = sport === 'basketball' ? 'mac_roster_basketball' : 'mac_roster_football';
+            let list = JSON.parse(localStorage.getItem(key) || 'null');
+            if (!list || list.length === 0) list = getDefaultRoster(sport);
+
+            const name = document.getElementById('rosterNameInput').value.trim();
+            const number = document.getElementById('rosterNumberInput').value.trim();
+            const pos = document.getElementById('rosterPosInput').value.trim();
+            const appearances = Number(document.getElementById('rosterAppInput').value) || 0;
+            const fileInput = document.getElementById('rosterFileInput');
+            const urlInput = document.getElementById('rosterUrlInput').value.trim();
+
+            let image = urlInput;
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                image = await compressImageFile(fileInput.files[0], 1200, 0.95);
+            }
+            if (!image) {
+                image = `https://placehold.co/600x420/002D62/FFD700?text=${encodeURIComponent(name || 'Maccabi')}`;
+            }
+
+            const newPlayer = {
+                id: Date.now(),
+                name,
+                number,
+                pos,
+                appearances,
+                image
+            };
+
+            if (sport === 'basketball') {
+                newPlayer.euroPts = document.getElementById('rosterEuroPts')?.value.trim() || '0';
+                newPlayer.euroReb = document.getElementById('rosterEuroReb')?.value.trim() || '0';
+                newPlayer.euroAst = document.getElementById('rosterEuroAst')?.value.trim() || '0';
+                newPlayer.winnerPts = document.getElementById('rosterWinPts')?.value.trim() || '0';
+                newPlayer.winnerReb = document.getElementById('rosterWinReb')?.value.trim() || '0';
+                newPlayer.winnerAst = document.getElementById('rosterWinAst')?.value.trim() || '0';
+            } else {
+                newPlayer.goals = Number(document.getElementById('rosterGoalsInput')?.value) || 0;
+                newPlayer.assists = Number(document.getElementById('rosterAssistsInput')?.value) || 0;
+                newPlayer.yellowCards = Number(document.getElementById('rosterYellowInput')?.value) || 0;
+            }
+
+            list.unshift(newPlayer);
+            localStorage.setItem(key, JSON.stringify(list));
+
+            if (window.db && window.FB_SDK) {
+                try {
+                    const { doc, setDoc } = window.FB_SDK;
+                    await setDoc(doc(window.db, "settings", `roster_${sport}`), { list });
+                } catch (err) {}
+            }
+
+            showToast(`${name} נוסף לסגל בהצלחה!`, '👕');
+            loadRoster();
+            switchAdminTab('roster');
+        }
+
+        // פותח טופס עריכה לשחקן קיים בסגל כולל החלפת תמונה
+        function openEditRosterPlayerAdmin(playerId) {
+            const sport = adminRosterActiveSport;
+            const key = sport === 'basketball' ? 'mac_roster_basketball' : 'mac_roster_football';
+            const list = JSON.parse(localStorage.getItem(key) || '[]');
+            const p = list.find((item, idx) => String(item.id !== undefined ? item.id : idx) === String(playerId));
+            const box = document.getElementById('adminEditRosterPlayerBox');
+            if (!p || !box) return;
+
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <form onsubmit="saveEditedRosterPlayerAdmin(event, '${playerId}')" class="bg-[#0f223d] border border-macYellow rounded-xl p-4 space-y-3">
+                    <div class="flex justify-between items-center">
+                        <h4 class="text-sm font-black text-macYellow">✏️ עריכת שחקן ותמונה: ${p.name}</h4>
+                        <button type="button" onclick="document.getElementById('adminEditRosterPlayerBox').classList.add('hidden')" class="text-gray-400 hover:text-white text-xs font-bold">✕ ביטול</button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+                        <input type="text" id="editRosterName" value="${(p.name || '').replace(/"/g, '&quot;')}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editRosterNumber" value="${p.number || ''}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editRosterPos" value="${(p.pos || '').replace(/"/g, '&quot;')}" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="number" id="editRosterApp" value="${p.appearances || 0}" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                    </div>
+                    ${sport === 'basketball' ? `
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                            <input type="text" id="editRosterEuroPts" value="${p.euroPts || '0'}" placeholder="יורוליג נק'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="text" id="editRosterEuroReb" value="${p.euroReb || '0'}" placeholder="יורוליג ריב'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="text" id="editRosterEuroAst" value="${p.euroAst || '0'}" placeholder="יורוליג אס'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="text" id="editRosterWinPts" value="${p.winnerPts || '0'}" placeholder="ווינר נק'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="text" id="editRosterWinReb" value="${p.winnerReb || '0'}" placeholder="ווינר ריב'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="text" id="editRosterWinAst" value="${p.winnerAst || '0'}" placeholder="ווינר אס'" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                        </div>
+                    ` : `
+                        <div class="grid grid-cols-3 gap-2">
+                            <input type="number" id="editRosterGoals" value="${p.goals || 0}" placeholder="שערים" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="number" id="editRosterAssists" value="${p.assists || 0}" placeholder="בישולים" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                            <input type="number" id="editRosterYellow" value="${p.yellowCards || 0}" placeholder="צהובים" class="bg-[#07111e] border border-gray-600 rounded-lg px-2 py-1 text-white text-xs">
+                        </div>
+                    `}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="file" id="editRosterFile" accept="image/*" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="url" id="editRosterUrl" value="${p.image && !p.image.startsWith('data:') ? p.image : ''}" placeholder="קישור חדש לתמונה..." class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                    </div>
+                    <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-lg text-xs font-black cursor-pointer">💾 שמור שינויים לשחקן</button>
+                </form>
+            `;
+        }
+
+        // שומר עריכה של שחקן קיים בסגל
+        async function saveEditedRosterPlayerAdmin(e, playerId) {
+            e.preventDefault();
+            const sport = adminRosterActiveSport;
+            const key = sport === 'basketball' ? 'mac_roster_basketball' : 'mac_roster_football';
+            let list = JSON.parse(localStorage.getItem(key) || '[]');
+            const idx = list.findIndex((item, i) => String(item.id !== undefined ? item.id : i) === String(playerId));
+            if (idx === -1) return;
+
+            const fileInput = document.getElementById('editRosterFile');
+            const urlVal = document.getElementById('editRosterUrl')?.value.trim();
+            let updatedImage = list[idx].image;
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                updatedImage = await compressImageFile(fileInput.files[0], 1200, 0.95);
+            } else if (urlVal) {
+                updatedImage = urlVal;
+            }
+
+            list[idx] = {
+                ...list[idx],
+                name: document.getElementById('editRosterName').value.trim(),
+                number: document.getElementById('editRosterNumber').value.trim(),
+                pos: document.getElementById('editRosterPos').value.trim(),
+                appearances: Number(document.getElementById('editRosterApp').value) || 0,
+                image: updatedImage
+            };
+
+            if (sport === 'basketball') {
+                list[idx].euroPts = document.getElementById('editRosterEuroPts')?.value.trim() || '0';
+                list[idx].euroReb = document.getElementById('editRosterEuroReb')?.value.trim() || '0';
+                list[idx].euroAst = document.getElementById('editRosterEuroAst')?.value.trim() || '0';
+                list[idx].winnerPts = document.getElementById('editRosterWinPts')?.value.trim() || '0';
+                list[idx].winnerReb = document.getElementById('editRosterWinReb')?.value.trim() || '0';
+                list[idx].winnerAst = document.getElementById('editRosterWinAst')?.value.trim() || '0';
+            } else {
+                list[idx].goals = Number(document.getElementById('editRosterGoals')?.value) || 0;
+                list[idx].assists = Number(document.getElementById('editRosterAssists')?.value) || 0;
+                list[idx].yellowCards = Number(document.getElementById('editRosterYellow')?.value) || 0;
+            }
+
+            localStorage.setItem(key, JSON.stringify(list));
+            if (window.db && window.FB_SDK) {
+                try {
+                    const { doc, setDoc } = window.FB_SDK;
+                    await setDoc(doc(window.db, "settings", `roster_${sport}`), { list });
+                } catch (err) {}
+            }
+
+            showToast('פרטי השחקן ותמונתו עודכנו!', '✅');
+            loadRoster();
+            switchAdminTab('roster');
+        }
+
+        // מוחק שחקן מהסגל
+        async function deleteAdminRosterPlayer(playerId) {
+            const sport = adminRosterActiveSport;
+            const key = sport === 'basketball' ? 'mac_roster_basketball' : 'mac_roster_football';
+            let list = JSON.parse(localStorage.getItem(key) || '[]');
+            list = list.filter((item, i) => String(item.id !== undefined ? item.id : i) !== String(playerId));
+            localStorage.setItem(key, JSON.stringify(list));
+            if (window.db && window.FB_SDK) {
+                try {
+                    const { doc, setDoc } = window.FB_SDK;
+                    await setDoc(doc(window.db, "settings", `roster_${sport}`), { list });
+                } catch (err) {}
+            }
+            showToast('השחקן הוסר מהסגל', '🗑️');
+            loadRoster();
+            switchAdminTab('roster');
+        }
+
         let currentLivePushArticleId = null;
+
+        // מפעיל התראות פוש בדפדפן ובאפליקציה ומעדכן את מצב כפתור הפעמון
+        async function enablePushNotifications() {
+            const bellText = document.getElementById('pushBellText');
+            const bellBtn = document.getElementById('pushBellBtn');
+            localStorage.setItem('mac_push_enabled', 'true');
+            if (bellText) bellText.innerText = 'מופעל ✓';
+            if (bellBtn) bellBtn.classList.add('bg-macYellow/20');
+
+            if ("Notification" in window) {
+                try {
+                    if (Notification.permission === "granted") {
+                        showToast('ההתראות על כתבות ומבזקים כבר פעילות!', '🔔');
+                        return;
+                    }
+                    const permission = await Notification.requestPermission();
+                    if (permission === "granted") {
+                        showToast('התראות פוש הופעלו בהצלחה!', '🔔');
+                    } else {
+                        showToast('התראות מבזקים חיות באתר הופעלו!', '🔔');
+                    }
+                } catch (e) {
+                    showToast('התראות מבזקים חיות באתר הופעלו!', '🔔');
+                }
+            } else {
+                showToast('התראות מבזקים חיות באתר הופעלו!', '🔔');
+            }
+        }
 
         async function triggerSitePushNotification(title, body, articleId = null) {
             const pushPayload = {
@@ -4337,6 +4680,37 @@
             document.getElementById('pollOptionsInput').value = (p.options || []).map(o => o.text).join(', ');
             if (document.getElementById('pollExpiresAtInput')) document.getElementById('pollExpiresAtInput').value = p.expiresAt || '';
             showToast('עורך סקר אוהדים', '✏️');
+        }
+
+        async function toggleArchivePollAdmin(id) {
+            let list = JSON.parse(localStorage.getItem('mac_polls') || '[]');
+            const idx = list.findIndex(x => Number(x.id) === Number(id));
+            if (idx === -1) return;
+            list[idx].archived = !Boolean(list[idx].archived);
+            localStorage.setItem('mac_polls', JSON.stringify(list));
+            if (window.db && window.FB_SDK && list[idx].firebaseId) {
+                try {
+                    const { doc, updateDoc } = window.FB_SDK;
+                    await updateDoc(doc(window.db, "polls", list[idx].firebaseId), { archived: list[idx].archived });
+                } catch (err) {}
+            }
+            showToast(list[idx].archived ? 'הסקר הועבר לארכיון!' : 'הסקר הוחזר לסקרים הפעילים!', '🗄️');
+            loadPolls();
+            switchAdminTab('polls');
+        }
+
+        async function deleteAdminPoll(id) {
+            if (window.db && window.FB_SDK && typeof id === 'string' && id.length > 10) {
+                try {
+                    const { doc, deleteDoc } = window.FB_SDK;
+                    await deleteDoc(doc(window.db, "polls", id));
+                } catch (err) {}
+            }
+            let list = JSON.parse(localStorage.getItem('mac_polls') || '[]').filter(x => String(x.id) !== String(id) && x.firebaseId !== id);
+            localStorage.setItem('mac_polls', JSON.stringify(list));
+            loadPolls();
+            switchAdminTab('polls');
+            showToast('הסקר נמחק', '🗑️');
         }
 
         async function submitAdminPoll(e) {
