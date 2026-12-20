@@ -2116,7 +2116,7 @@
                         <span class="text-[9px] text-gray-400">🕒 ${formatSmartTime(m.createdAt || m.id, m.time)}</span>
                     </div>
                     ${m.text ? `<p class="text-xs text-white whitespace-pre-wrap">${escapeHtml(m.text)}</p>` : ''}
-                    ${m.image ? `<img src="${safeImageUrl(m.image)}" class="mt-2 w-full max-h-48 object-cover rounded-lg border border-gray-700" onerror="this.style.display='none'">` : ''}
+                    ${m.image ? `<img src="${safeImageUrl(m.image)}" class="mt-2 w-full max-h-[34rem] object-contain bg-black rounded-lg border border-gray-700" onerror="this.style.display='none'">` : ''}
                 </div>
             `).join('');
             area.scrollTop = area.scrollHeight;
@@ -5053,6 +5053,18 @@
 
             if (window.db && window.FB_SDK) {
                 safeRun(syncAllFromCloud);
+            }
+
+            const deepHash = (window.location.hash || '').toLowerCase();
+            if (deepHash === '#matchzone' || deepHash === '#matchzone-basketball' || deepHash === '#matchzone-football') {
+                setTimeout(() => {
+                    try {
+                        filterDepartment('matchzone');
+                        switchMatchZoneSport(deepHash === '#matchzone-football' ? 'football' : 'basketball');
+                        const mz = document.getElementById('matchZoneSectionWrapper');
+                        if (mz) mz.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    } catch (e) { console.error(e); }
+                }, 500);
             }
 
             const urlParams = new URLSearchParams(window.location.search);
