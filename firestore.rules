@@ -1,0 +1,275 @@
+rules_version = '2';
+
+// Maccabi News (project maccabi-news-e6efb) — least-privilege Firestore rules.
+//
+// Model:
+//   * Everyone (signed out) can READ site content — the site is public.
+//   * Admin    = Firebase Auth user ataigold0504@gmail.com   -> full write.
+//   * Reporters= 4 individual Firebase Auth users, one per reporter, each
+//     with a personal email (owner's decision; they share one password,
+//     which is a client-side convenience only — identity here is per-user).
+//     Reporter emails are allowlisted in isReporter() below; reporters may
+//     only CREATE chatMessages. A reporter login can never open admin data.
+//     Two reporters are still pending: add their emails to the allowlist
+//     (marked TODO below) before they can post.
+//   * Fans are NOT Firebase Auth users (the site's fan "login" is localStorage
+//     only), so fan features are allowed signed-out but narrowly scoped:
+//     create stories/posts/fanIdeas with validated shape, append one comment,
+//     move one like/vote, and small bounded loyalty-point increases.
+//   * No unauthenticated delete anywhere. Default deny at the bottom.
+//
+// Identity is checked by the Auth token email. NOTE: do not add
+// email_verified == true here — users created in the Firebase console have
+// email_verified=false, so requiring it would lock the admin out.
+// If the admin/reporter Auth users are ever recreated, update the emails
+// below (or switch to UID checks) before publishing. To revoke a reporter:
+// delete/disable their Auth user AND remove their email from isReporter().
+// Reporter emails live only here (rules are not public) — never hardcode
+// them in the site code.
+//
+// Known residual risks (inherent to unauthenticated fan writes; see
+// PATCH-PLAN.md): a script can still spam fan content, replace a comments
+// array with a same-size+1 array, inflate poll option votes within one
+// update, or slowly inflate loyalty points (+50 per write). These rules stop
+// defacement/deletion of admin content, which is the critical hole today.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ----------
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'ataigold0504@gmail.com';
+    }
+    function isReporter() {
+      return request.auth != null
+        && request.auth.token.email in [
+          'zgwrylym39@gmail.com',        // Liam Zagury (verified user)
+          'ofekezekiel1234@gmail.com'    // Ofek Azikial (verified user)
+          // TODO(pending reporters): add reporter #3 email here, e.g.
+          // , 'reporter3@example.com'
+          // TODO(pending reporters): add reporter #4 email here, e.g.
+          // , 'reporter4@example.com'
+        ];
+    }
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+    function onlyChanged(keys) {
+      return changedKeys().hasOnly(keys);
+    }
+    function str(v, max) {
+      return v is string && v.size() <= max;
+    }
+    function optStr(data, key, max) {
+      return !(key in data) || str(data[key], max);
+    }
+    // A like/dislike list may gain or lose at most one entry per write
+    // (handleVote moves a vote between the two lists).
+    function listDeltaOk(newList, oldList) {
+      return newList is list
+        && newList.size() <= 10000
+        && newList.size() <= oldList.size() + 1
+        && newList.size() + 1 >= oldList.size();
+    }
+    // Fan comment: comments array grows by exactly one, and the new last
+    // comment has bounded author/text. (Rules cannot cheaply prove the old
+    // prefix is untouched; size+shape is the practical bound.)
+    function commentAppendOk() {
+      let old = resource.data.get('comments', []);
+      let new = request.resource.data.comments;
+      return old is list && new is list
+        && new.size() == old.size() + 1
+        && new.size() <= 5000
+        && new[new.size() - 1] is map
+        && str(new[new.size() - 1].get('author', ''), 60)
+        && str(new[new.size() - 1].get('text', ''), 2000);
+    }
+
+    // ---------- articles ----------
+    // Public read. Create/edit/delete: admin only.
+    // Fans: append one comment, or move one like/dislike — nothing else.
+    match /articles/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (onlyChanged(['comments']) && commentAppendOk())
+        || (onlyChanged(['likesList', 'dislikesList'])
+            && listDeltaOk(request.resource.data.likesList,
+                           resource.data.get('likesList', []))
+            && listDeltaOk(request.resource.data.dislikesList,
+                           resource.data.get('dislikesList', [])));
+    }
+
+    // ---------- settings ----------
+    // hero_banner, stands_gallery, crowd_songs, match_zone, schedule_*,
+    // live_push_alert, loyalty_club_config. Public read (site chrome),
+    // admin-only write. No fan/reporter code path writes here.
+    match /settings/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------- roster_players / hall_of_fame_legends / highlights ----------
+    // Admin-curated content. Public read, admin-only write.
+    match /roster_players/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /hall_of_fame_legends/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+    match /highlights/{id} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    // ---------- polls ----------
+    // Admin creates/edits/archives/deletes. Fans may vote: only options +
+    // votedUsers change, option count unchanged, at most one new voter.
+    // Legacy note: the existing poll stores votedUsers as a list; .size()
+    // works for both list and map, so the first vote is not rejected.
+    // RISK: rules cannot verify only one option gained exactly one vote
+    // without iterating; a script could inflate counts in a single update.
+    match /polls/{id} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (onlyChanged(['options', 'votedUsers'])
+            && request.resource.data.options is list
+            && request.resource.data.options.size()
+                 == resource.data.get('options', []).size()
+            && request.resource.data.options.size() <= 20
+            && request.resource.data.votedUsers is map
+            && request.resource.data.votedUsers.size()
+                 <= resource.data.get('votedUsers', {}).size() + 1
+            && request.resource.data.votedUsers.size() <= 100000);
+    }
+
+    // ---------- stories (fan, 24h) ----------
+    // Fan create with validated shape; image/avatar may be base64 data URLs
+    // (existing docs reach ~491k chars), hence the generous but bounded caps
+    // (Firestore doc limit is 1 MiB). Fan like = likesList delta only.
+    // Delete: admin only (moderation). No fan edit/delete of own story —
+    // the UI has no such feature.
+    match /stories/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(
+              ['id', 'author', 'avatar', 'image', 'text', 'time',
+               'likesList', 'createdAt'])
+        && str(request.resource.data.author, 60)
+        && optStr(request.resource.data, 'text', 2000)
+        && optStr(request.resource.data, 'image', 950000)
+        && optStr(request.resource.data, 'avatar', 200000)
+        && request.resource.data.get('likesList', []) is list
+        && request.resource.data.get('likesList', []).size() == 0;
+      allow update: if isAdmin()
+        || (onlyChanged(['likesList'])
+            && listDeltaOk(request.resource.data.likesList,
+                           resource.data.get('likesList', [])));
+      allow delete: if isAdmin();
+    }
+
+    // ---------- posts (fan, permanent) ----------
+    // Like stories, plus fan comments. Admin may edit text / delete.
+    match /posts/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(
+              ['id', 'author', 'avatar', 'image', 'text', 'time',
+               'likesList', 'comments', 'createdAt'])
+        && str(request.resource.data.author, 60)
+        && optStr(request.resource.data, 'text', 3000)
+        && optStr(request.resource.data, 'image', 950000)
+        && optStr(request.resource.data, 'avatar', 200000)
+        && request.resource.data.get('likesList', []).size() == 0
+        && request.resource.data.get('comments', []).size() == 0;
+      allow update: if isAdmin()
+        || (onlyChanged(['likesList'])
+            && listDeltaOk(request.resource.data.likesList,
+                           resource.data.get('likesList', [])))
+        || (onlyChanged(['comments']) && commentAppendOk());
+      allow delete: if isAdmin();
+    }
+
+    // ---------- fanIdeas ----------
+    // Fan create (likes must start at 0); fan like = likes +0/+1 and
+    // likedBy grows by at most one. Delete: admin only.
+    match /fanIdeas/{id} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(
+              ['id', 'author', 'text', 'likes', 'likedBy'])
+        && str(request.resource.data.author, 60)
+        && str(request.resource.data.text, 2000)
+        && request.resource.data.get('likes', 0) == 0;
+      allow update: if isAdmin()
+        || (onlyChanged(['likes', 'likedBy'])
+            && request.resource.data.likes is number
+            && request.resource.data.likes >= resource.data.get('likes', 0)
+            && request.resource.data.likes <= resource.data.get('likes', 0) + 1
+            && request.resource.data.likedBy is list
+            && request.resource.data.likedBy.size()
+                 <= resource.data.get('likedBy', []).size() + 1
+            && request.resource.data.likedBy.size() <= 10000);
+      allow delete: if isAdmin();
+    }
+
+    // ---------- chatMessages (reporters' chat) ----------
+    // Public read (site shows it read-only to everyone). Create: reporters
+    // or admin only, validated shape. Update/delete: admin only.
+    // This is the rule that makes a reporter login unable to touch
+    // anything except posting chat messages. Note the allowlist check is
+    // what matters: merely being signed in (e.g. a self-registered Auth
+    // account) grants nothing.
+    match /chatMessages/{id} {
+      allow read: if true;
+      allow create: if (isReporter() || isAdmin())
+        && request.resource.data.keys().hasOnly(
+              ['id', 'name', 'text', 'image', 'time', 'createdAt', 'isReporter'])
+        && str(request.resource.data.name, 60)
+        && request.resource.data.name.size() > 0
+        && optStr(request.resource.data, 'text', 2000)
+        && optStr(request.resource.data, 'image', 950000)
+        && (request.resource.data.get('text', '').size() > 0
+            || request.resource.data.get('image', '').size() > 0);
+      allow update, delete: if isAdmin();
+    }
+
+    // ---------- loyalty_members ----------
+    // Public read (leaderboard). Fans create their member doc and sync
+    // points; points are client-computed, so bound each increase to +50
+    // (largest legit award is 30) and never allow delete signed-out.
+    // RISK: anyone can still write to any username's doc in +50 steps, and
+    // create is capped at 1000 points (a returning fan whose doc was reset
+    // by admin while localStorage holds a higher total will fail to sync
+    // until points are re-earned — local display still works).
+    // Admin (signed in) may set arbitrary points / delete (monthly reset).
+    match /loyalty_members/{id} {
+      allow read: if true;
+      allow create: if isAdmin()
+        || (request.resource.data.keys().hasOnly(
+              ['username', 'points', 'actions', 'updatedAt'])
+            && str(request.resource.data.username, 60)
+            && request.resource.data.points is number
+            && request.resource.data.points >= 0
+            && request.resource.data.points <= 1000
+            && request.resource.data.get('actions', []) is list
+            && request.resource.data.get('actions', []).size() <= 1000);
+      allow update: if isAdmin()
+        || (onlyChanged(['username', 'points', 'actions', 'updatedAt'])
+            && request.resource.data.username == resource.data.username
+            && request.resource.data.points is number
+            && request.resource.data.points >= 0
+            && request.resource.data.points
+                 <= resource.data.get('points', 0) + 50
+            && request.resource.data.get('actions', []) is list
+            && request.resource.data.get('actions', []).size() <= 5000);
+      allow delete: if isAdmin();
+    }
+
+    // ---------- default deny ----------
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

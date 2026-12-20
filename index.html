@@ -346,8 +346,8 @@
                 <h3 class="text-xl font-bold text-white border-r-4 border-macYellow pr-2">💡 פינת הרעיונות של האוהדים</h3>
             </div>
             <form onsubmit="submitFanIdea(event)" class="mb-6 flex flex-col sm:flex-row gap-3">
-                <input type="text" id="fanIdeaAuthor" placeholder="השם שלך..." required class="bg-[#0f223d] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm sm:w-1/4 outline-none focus:border-macYellow">
-                <input type="text" id="fanIdeaText" placeholder="הצע רעיון לפיצ'ר או משחק חדש לאתר..." required class="bg-[#0f223d] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm flex-grow outline-none focus:border-macYellow">
+                <input type="text" id="fanIdeaAuthor" maxlength="60" placeholder="השם שלך..." required class="bg-[#0f223d] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm sm:w-1/4 outline-none focus:border-macYellow">
+                <input type="text" id="fanIdeaText" maxlength="2000" placeholder="הצע רעיון לפיצ'ר או משחק חדש לאתר..." required class="bg-[#0f223d] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm flex-grow outline-none focus:border-macYellow">
                 <button type="submit" class="bg-macYellow hover:bg-yellow-400 text-black px-6 py-2 rounded-xl text-sm font-bold shadow transition-all cursor-pointer">הצע רעיון</button>
             </form>
             <div id="fanIdeasContainer" class="space-y-3"></div>
@@ -607,8 +607,8 @@
                     <div class="border-t border-gray-800 pt-6">
                         <h3 class="text-lg font-bold text-white mb-4">תגובות קוראים</h3>
                         <form onsubmit="submitCommentCheck(event)" class="space-y-3 mb-6">
-                            <input type="text" id="commentAuthor" placeholder="השם שלך..." required class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm outline-none focus:border-macYellow">
-                            <textarea id="commentText" rows="2" placeholder="כתוב תגובה..." required class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm outline-none focus:border-macYellow resize-none"></textarea>
+                            <input type="text" id="commentAuthor" maxlength="60" placeholder="השם שלך..." required class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm outline-none focus:border-macYellow">
+                            <textarea id="commentText" maxlength="2000" rows="2" placeholder="כתוב תגובה..." required class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-4 py-2 text-white text-sm outline-none focus:border-macYellow resize-none"></textarea>
                             <button type="submit" class="bg-macYellow hover:bg-yellow-400 text-black px-5 py-2 rounded-xl text-xs font-bold shadow transition-all cursor-pointer">שלח תגובה</button>
                         </form>
                         <div id="commentsContainer" class="space-y-3"></div>
@@ -636,7 +636,8 @@
         <form onsubmit="submitReportersAuth(event)" class="bg-[#0f223d] border border-gray-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center relative">
             <button type="button" onclick="closeReportersAuth()" class="absolute top-4 right-4 text-gray-400 hover:text-white font-bold text-lg cursor-pointer">✕</button>
             <h3 class="text-xl font-bold text-white mb-4">כניסת כתבים</h3>
-            <input type="password" id="reporterPasswordInput" class="w-full bg-[#07111e] border border-gray-600 rounded-xl px-4 py-2 text-white mb-4 text-center text-sm outline-none" placeholder="הזן סיסמת כתב...">
+            <input type="email" id="reporterEmailInput" autocomplete="username" required class="w-full bg-[#07111e] border border-gray-600 rounded-xl px-4 py-2 text-white mb-3 text-center text-sm outline-none" placeholder="האימייל האישי שלך">
+            <input type="password" id="reporterPasswordInput" autocomplete="current-password" class="w-full bg-[#07111e] border border-gray-600 rounded-xl px-4 py-2 text-white mb-4 text-center text-sm outline-none" placeholder="הזן סיסמת כתב...">
             <button type="submit" class="w-full bg-blue-600 text-white px-6 py-2 rounded-xl text-sm font-bold shadow hover:bg-blue-500 transition-all cursor-pointer">אישור</button>
         </form>
     </div>
@@ -660,7 +661,7 @@
             </div>
 
             <form id="chatInputForm" onsubmit="sendChatMessage(event)" class="p-3 border-t border-gray-800 bg-[#0a192f] rounded-b-2xl flex-col gap-2 hidden shrink-0">
-                <input type="text" id="chatReporterName" placeholder="שם הכתב..." required class="w-full bg-[#0f223d] border border-gray-600 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-blue-500">
+                <input type="text" id="chatReporterName" maxlength="60" placeholder="שם הכתב..." required class="w-full bg-[#0f223d] border border-gray-600 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-blue-500">
                 <div class="flex items-center gap-2">
                     <label class="bg-[#0f223d] hover:bg-gray-800 border border-gray-600 text-macYellow px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer flex items-center gap-1 shrink-0" title="העלה תמונה מהמכשיר">
                         📷 תמונה
@@ -670,7 +671,7 @@
                 </div>
                 <div id="chatImagePreviewName" class="hidden text-[11px] text-green-400 font-bold"></div>
                 <div class="flex gap-2">
-                    <input type="text" id="chatMessageText" placeholder="הודעה חדשה מכתב..." class="w-full bg-[#0f223d] border border-gray-600 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-blue-500">
+                    <input type="text" id="chatMessageText" maxlength="2000" placeholder="הודעה חדשה מכתב..." class="w-full bg-[#0f223d] border border-gray-600 rounded-lg px-3 py-2 text-white text-xs outline-none focus:border-blue-500">
                     <button type="submit" class="bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer">שלח</button>
                 </div>
             </form>
@@ -694,7 +695,7 @@
             </div>
             <div>
                 <label class="block text-xs text-gray-300 mb-1">כיתוב:</label>
-                <input type="text" id="newStoryCaption" required placeholder="כתוב משהו..." class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-macYellow">
+                <input type="text" id="newStoryCaption" maxlength="2000" required placeholder="כתוב משהו..." class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-macYellow">
             </div>
             <button type="submit" class="bg-macYellow hover:bg-yellow-400 text-black py-2.5 rounded-xl font-bold text-sm shadow transition-all cursor-pointer">פרסם סטורי</button>
         </form>
@@ -717,7 +718,7 @@
             </div>
             <div>
                 <label class="block text-xs text-gray-300 mb-1">טקסט הפוסט:</label>
-                <textarea id="newPostCaption" rows="3" required placeholder="מה חדש ביציע?" class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-macYellow resize-none"></textarea>
+                <textarea id="newPostCaption" maxlength="3000" rows="3" required placeholder="מה חדש ביציע?" class="w-full bg-[#07111e] border border-gray-700 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-macYellow resize-none"></textarea>
             </div>
             <button type="submit" class="bg-macBlue hover:bg-blue-600 text-white py-2.5 rounded-xl font-bold text-sm shadow transition-all cursor-pointer">פרסם פוסט</button>
         </form>
@@ -843,6 +844,7 @@
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
         import { getFirestore, collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, updateDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD5vB93mK1SVfV2KIrtRkMFRelvpgVORhM",
@@ -857,11 +859,24 @@
         try {
             const app = initializeApp(firebaseConfig);
             const db = getFirestore(app);
+            const auth = getAuth(app);
 
             window.db = db;
+            window.auth = auth;
+            window.currentAuthUser = null;
             window.FB_SDK = {
                 collection, getDocs, getDoc, addDoc, setDoc, doc, deleteDoc, updateDoc, onSnapshot, query, orderBy
             };
+            window.FB_AUTH = { signInWithEmailAndPassword, signOut, onAuthStateChanged };
+
+            // Single source of truth for "who is signed in".
+            // Default persistence is LOCAL: admin/reporters stay signed in on
+            // their device, preserving the current easy-login UX.
+            onAuthStateChanged(auth, (user) => {
+                window.currentAuthUser = user;
+                if (typeof window.onAuthChanged === 'function') window.onAuthChanged(user);
+            });
+
             window.dispatchEvent(new Event('firebase-ready'));
             if (typeof window.syncAllFromCloud === 'function') {
                 window.syncAllFromCloud();
@@ -926,7 +941,7 @@
             if (!container) return;
             const toast = document.createElement('div');
             toast.className = 'toast-message';
-            toast.innerHTML = `<span class="text-xl">${emoji}</span> <span>${message}</span>`;
+            toast.innerHTML = `<span class="text-xl">${escapeHtml(emoji)}</span> <span>${escapeHtml(message)}</span>`;
             container.appendChild(toast);
             setTimeout(() => {
                 toast.classList.add('fadeOut');
@@ -1014,11 +1029,61 @@
             return compressImageFile(file, 450, 0.80);
         }
 
-        async function sha256(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        // ---- Real authentication (Firebase Auth) ----
+        // Admin entrance is password-only: the admin email is fixed in code.
+        // Reporters type their own email + the shared reporters password;
+        // reporter emails are deliberately NOT in this public file.
+        // Authorization is enforced by Firestore rules based on the signed-in
+        // email (admin email / reporter allowlist), not by this client code.
+        const ADMIN_EMAIL = 'ataigold0504@gmail.com';
+
+        function currentAuthEmail() {
+            return (window.currentAuthUser && window.currentAuthUser.email) || '';
+        }
+        function isAdminAuthed() { return currentAuthEmail() === ADMIN_EMAIL; }
+        // Client-side UI gate only: any signed-in user who is not the admin
+        // is treated as a reporter for showing the chat form. The real check
+        // is the reporter email allowlist in firestore.rules — a signed-in
+        // account that is not allowlisted (e.g. self-registered) still
+        // cannot create chatMessages, and the send error toast (Edit 4)
+        // surfaces that. An authenticated non-admin can never reach the
+        // admin panel: openAdminDirect/onAuthChanged require isAdminAuthed().
+        function isReporterAuthed() {
+            return !!window.currentAuthUser;
+        }
+        async function signInWithEmail(email, password) {
+            if (!window.auth || !window.FB_AUTH) {
+                throw new Error('auth-not-ready');
+            }
+            const cred = await window.FB_AUTH.signInWithEmailAndPassword(
+                window.auth, email, password);
+            window.currentAuthUser = cred.user;
+            return cred.user;
+        }
+        // Called by the Firebase module on every sign-in/out.
+        window.onAuthChanged = function (user) {
+            window.currentAuthUser = user;
+            // Legacy client-side flags are no longer trusted; clear them.
+            localStorage.removeItem('mac_admin_auth');
+            localStorage.removeItem('mac_reporter_auth');
+            if (!isAdminAuthed()) closeAdminPanel();
+            updateReporterChatUI();
+        };
+        // One-time cleanup of legacy flags on load.
+        localStorage.removeItem('mac_admin_auth');
+        localStorage.removeItem('mac_reporter_auth');
+
+        // ---- HTML escaping for user-generated content ----
+        function escapeHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (c) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;',
+                '"': '&quot;', "'": '&#39;'
+            }[c]));
+        }
+        // For <img src="…">: allow only http(s) and data:image URLs.
+        function safeImageUrl(value, fallback = '') {
+            const s = String(value || '').trim();
+            return /^(https?:\/\/|data:image\/)/i.test(s) ? escapeHtml(s) : fallback;
         }
 
         function getLoggedUser() { return localStorage.getItem('mac_logged_user'); }
@@ -1220,10 +1285,10 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <div class="bg-gradient-to-br from-[#002D62] via-[#0f223d] to-[#07111e] border-2 border-macYellow rounded-2xl p-5 shadow-xl">
-                            <span class="bg-macYellow text-black text-[11px] font-black px-3 py-0.5 rounded-full">🎁 פרס אלוף חודש ${data.monthLabel}</span>
-                            <h4 class="text-xl font-black text-white mt-2 mb-2">${data.prizeTitle}</h4>
-                            <p class="text-xs text-gray-200 leading-relaxed mb-4">${data.prizeDesc}</p>
-                            <img src="${data.prizeImage}" class="w-full h-40 object-cover rounded-xl border border-macYellow/50 mb-3" onerror="this.src='https://placehold.co/500x320/002D62/FFD700?text=Maccabi+Prize'">
+                            <span class="bg-macYellow text-black text-[11px] font-black px-3 py-0.5 rounded-full">🎁 פרס אלוף חודש ${escapeHtml(data.monthLabel)}</span>
+                            <h4 class="text-xl font-black text-white mt-2 mb-2">${escapeHtml(data.prizeTitle)}</h4>
+                            <p class="text-xs text-gray-200 leading-relaxed mb-4">${escapeHtml(data.prizeDesc)}</p>
+                            <img src="${safeImageUrl(data.prizeImage)}" class="w-full h-40 object-cover rounded-xl border border-macYellow/50 mb-3" onerror="this.src='https://placehold.co/500x320/002D62/FFD700?text=Maccabi+Prize'">
                             <div class="bg-[#07111e]/90 border border-gray-700 rounded-xl p-3 text-xs text-gray-300 space-y-1">
                                 <div class="font-bold text-macYellow mb-1">מדרגות התגים במועדון:</div>
                                 <div>🟡 0–49 נק': <strong class="text-white">אוהד צעיר</strong> • 🔵 50+ נק': <strong class="text-white">אוהד מתבגר</strong></div>
@@ -1238,7 +1303,7 @@
                                     <div class="flex justify-between items-center">
                                         <div>
                                             <span class="text-xs text-gray-400">הכרטיס שלך במועדון:</span>
-                                            <h5 class="text-lg font-black text-white">${currentUser}</h5>
+                                            <h5 class="text-lg font-black text-white">${escapeHtml(currentUser)}</h5>
                                             <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${myRank.cls}">${myRank.icon} ${myRank.title}</span>
                                         </div>
                                         <div class="text-center bg-[#07111e] border border-macYellow/50 px-4 py-2 rounded-xl">
@@ -1263,7 +1328,7 @@
                     <div class="lg:col-span-7 flex flex-col gap-4">
                         <div class="bg-[#0f223d] border border-gray-700 rounded-2xl p-5 shadow-xl flex-grow">
                             <div class="flex justify-between items-center mb-4 border-b border-gray-800 pb-2">
-                                <h4 class="text-base font-black text-white">🥇 טבלת המובילים החודשית (${data.monthLabel})</h4>
+                                <h4 class="text-base font-black text-white">🥇 טבלת המובילים החודשית (${escapeHtml(data.monthLabel)})</h4>
                                 <span class="text-[11px] text-green-400 font-bold">🟢 מסונכרן בענן בזמן אמת</span>
                             </div>
                             ${sortedLeaderboard.length === 0 ? `
@@ -1283,7 +1348,7 @@
                                                 <div class="flex items-center gap-3">
                                                     <span class="text-base font-black ${idx === 0 ? 'text-macYellow' : 'text-gray-400'} w-6 text-center">${medal}</span>
                                                     <div>
-                                                        <span class="text-sm font-black text-white">${u.username} ${isMe ? '<span class="text-[10px] text-macYellow">(אתה)</span>' : ''}</span>
+                                                        <span class="text-sm font-black text-white">${escapeHtml(u.username)} ${isMe ? '<span class="text-[10px] text-macYellow">(אתה)</span>' : ''}</span>
                                                         <span class="mr-2 px-2 py-0.5 rounded-full text-[10px] font-bold ${badge.cls}">${badge.icon} ${badge.title}</span>
                                                     </div>
                                                 </div>
@@ -1309,16 +1374,16 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
                                 <label class="block text-xs text-gray-300 mb-1">שם החודש הפעיל:</label>
-                                <input type="text" id="admLoyaltyMonth" value="${(data.monthLabel || '').replace(/"/g, '&quot;')}" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
+                                <input type="text" id="admLoyaltyMonth" value="${escapeHtml(data.monthLabel)}" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-300 mb-1">שם הפרס / השת"פ:</label>
-                                <input type="text" id="admLoyaltyPrizeTitle" value="${(data.prizeTitle || '').replace(/"/g, '&quot;')}" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
+                                <input type="text" id="admLoyaltyPrizeTitle" value="${escapeHtml(data.prizeTitle)}" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs text-gray-300 mb-1">תיאור הפרס והתחרות:</label>
-                            <textarea id="admLoyaltyPrizeDesc" rows="2" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">${data.prizeDesc || ''}</textarea>
+                            <textarea id="admLoyaltyPrizeDesc" rows="2" required class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">${escapeHtml(data.prizeDesc || '')}</textarea>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
@@ -1327,7 +1392,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-300 mb-1">או קישור לתמונת הפרס (URL):</label>
-                                <input type="url" id="admLoyaltyPrizeUrl" value="${data.prizeImage && !data.prizeImage.startsWith('data:') ? data.prizeImage : ''}" class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
+                                <input type="url" id="admLoyaltyPrizeUrl" value="${escapeHtml(data.prizeImage && !data.prizeImage.startsWith('data:') ? data.prizeImage : '')}" class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
                             </div>
                         </div>
                         <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-xl text-xs font-black shadow cursor-pointer">💾 שמור פרטי פרס החודש</button>
@@ -1347,10 +1412,10 @@
                         </div>
                         ${entries.length === 0 ? '<p class="text-xs text-gray-500">אין צבירת נקודות כרגע.</p>' : entries.map(([user, pts]) => `
                             <div class="bg-[#0f223d] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center">
-                                <span class="text-xs font-bold text-white">${user} — <strong class="text-macYellow">${pts} נק'</strong></span>
+                                <span class="text-xs font-bold text-white">${escapeHtml(user)} — <strong class="text-macYellow">${pts} נק'</strong></span>
                                 <div class="flex gap-1.5">
-                                    <button type="button" onclick="document.getElementById('admAddPtsUser').value='${user}'; document.getElementById('admAddPtsVal').value='${pts}';" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">✏️ ערוך</button>
-                                    <button type="button" onclick="removeUserLoyaltyAdmin('${user}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">מחק</button>
+                                    <button type="button" data-user="${escapeHtml(user)}" data-pts="${escapeHtml(pts)}" onclick="document.getElementById('admAddPtsUser').value=this.dataset.user; document.getElementById('admAddPtsVal').value=this.dataset.pts;" class="bg-blue-600 text-white px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">✏️ ערוך</button>
+                                    <button type="button" data-user="${escapeHtml(user)}" onclick="removeUserLoyaltyAdmin(this.dataset.user)" class="bg-red-600 text-white px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer">מחק</button>
                                 </div>
                             </div>
                         `).join('')}
@@ -1787,16 +1852,17 @@
         }
 
         function openAdminDirect(targetTab = 'articles') {
-            const savedAuth = localStorage.getItem('mac_admin_auth');
             const adminModal = document.getElementById('adminPanelModal');
             const passModal = document.getElementById('passwordModal');
-            if (savedAuth === 'true' && adminModal) {
+            if (isAdminAuthed() && adminModal) {
                 adminModal.classList.remove('hidden');
                 adminModal.style.display = 'flex';
                 switchAdminTab(targetTab);
             } else if (passModal) {
                 passModal.classList.remove('hidden');
                 passModal.style.display = 'flex';
+                const input = document.getElementById('passwordInput');
+                if (input) { input.value = ''; input.focus(); }
             }
         }
         function closePasswordModal() { document.getElementById('passwordModal').style.display = 'none'; }
@@ -1804,22 +1870,38 @@
 
         async function submitPassword(e) {
             e.preventDefault();
-            const pass = document.getElementById('passwordInput').value;
-            const hash = await sha256(pass);
-            if (hash === '412e4e15eabb0725312fb9b1f226daed718a09688581b6e1991a924716a8d9fb') {
+            const input = document.getElementById('passwordInput');
+            const pass = input.value;
+            if (!pass) return;
+            try {
+                const user = await signInWithEmail(ADMIN_EMAIL, pass);
+                if (!user || user.email !== ADMIN_EMAIL) throw new Error('not-admin');
+                input.value = '';
                 closePasswordModal();
-                safeLocalSet('mac_admin_auth', 'true');
                 showToast('כניסת מנהל אושרה בהצלחה!', '⚙️');
-                document.getElementById('adminPanelModal').style.display = 'flex';
+                const adminModal = document.getElementById('adminPanelModal');
+                adminModal.classList.remove('hidden');
+                adminModal.style.display = 'flex';
                 switchAdminTab('articles');
-            } else {
-                showToast('סיסמה שגויה!', '❌');
+            } catch (err) {
+                console.error('Admin sign-in failed:', err);
+                showToast(err && err.message === 'auth-not-ready'
+                    ? 'המערכת עוד נטענת, נסה שוב בעוד רגע'
+                    : 'סיסמה שגויה!', '❌');
             }
         }
 
-        function logoutAdmin() {
+        async function logoutAdmin() {
+            try {
+                if (window.auth && window.FB_AUTH) {
+                    await window.FB_AUTH.signOut(window.auth);
+                }
+            } catch (err) { console.error('Sign-out failed:', err); }
+            window.currentAuthUser = null;
             localStorage.removeItem('mac_admin_auth');
+            localStorage.removeItem('mac_reporter_auth');
             closeAdminPanel();
+            updateReporterChatUI();
             showToast('התנתקת מניהול', '🔒');
         }
 
@@ -1845,10 +1927,10 @@
                 const rank = getFanRankBadge(pts);
                 container.innerHTML = `
                     <div class="flex flex-col items-center gap-3">
-                        <img src="${avatar}" class="w-20 h-20 rounded-full object-cover border-2 border-macYellow shadow-md">
-                        <h4 class="text-lg font-black text-white">${logged}</h4>
+                        <img src="${safeImageUrl(avatar)}" class="w-20 h-20 rounded-full object-cover border-2 border-macYellow shadow-md">
+                        <h4 class="text-lg font-black text-white">${escapeHtml(logged)}</h4>
                         <span class="px-3 py-0.5 rounded-full text-xs font-bold ${rank.cls}">${rank.icon} ${rank.title} (${pts} נק')</span>
-                        <p class="text-xs text-gray-400">${email}</p>
+                        <p class="text-xs text-gray-400">${escapeHtml(email)}</p>
                         <button type="button" onclick="logoutUser()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-xl text-xs font-bold shadow transition-all mt-2 cursor-pointer">התנתק מהחשבון</button>
                     </div>
                 `;
@@ -1905,7 +1987,7 @@
             if (m) { m.style.display = 'none'; m.classList.add('hidden'); }
         }
         function openReportersAuth() {
-            if (localStorage.getItem('mac_reporter_auth') === 'true') {
+            if (isReporterAuthed()) {
                 openChat();
                 showToast('כבר מחובר ככתב במערכת!', '🎙️');
                 return;
@@ -1919,7 +2001,7 @@
         }
 
         function updateReporterChatUI() {
-            const isReporter = localStorage.getItem('mac_reporter_auth') === 'true';
+            const isReporter = isReporterAuthed();
             const form = document.getElementById('chatInputForm');
             const banner = document.getElementById('chatReadOnlyBanner');
             const nameInput = document.getElementById('chatReporterName');
@@ -1936,23 +2018,25 @@
 
         async function submitReportersAuth(e) {
             if (e) e.preventDefault();
+            const emailEl = document.getElementById('reporterEmailInput');
             const inputEl = document.getElementById('reporterPasswordInput');
-            const pass = (inputEl ? inputEl.value : '').trim();
-            if (!pass) { showToast('נא להזין סיסמת כתב', '⚠️'); return false; }
-            let hash = '';
-            try { hash = await sha256(pass); } catch (err) {}
-            const validHashes = [
-                '412e4e15eabb0725312fb9b1f226daed718a09688581b6e1991a924716a8d9fb',
-                '4534083e2666e116879c68a5dc08d37ef9a20d8d81d46e8fc22d291fd43f2679'
-            ];
-            if (validHashes.includes(hash) || ['769<=47₪^1}¥■•21¡', 'maccabi1906', '1906', 'maccabi'].includes(pass)) {
-                safeLocalSet('mac_reporter_auth', 'true');
+            const email = (emailEl ? emailEl.value : '').trim().toLowerCase();
+            const pass = inputEl ? inputEl.value : '';
+            if (!email || !pass) { showToast('נא להזין אימייל וסיסמת כתב', '⚠️'); return false; }
+            try {
+                const user = await signInWithEmail(email, pass);
+                if (!user || (user.email || '').toLowerCase() !== email) {
+                    throw new Error('not-reporter');
+                }
                 if (inputEl) inputEl.value = '';
                 closeReportersAuth();
                 openChat();
                 showToast('התחברת בהצלחה לצ\'אט הכתבים!', '🎙️');
-            } else {
-                showToast('סיסמת כתב שגויה!', '❌');
+            } catch (err) {
+                console.error('Reporter sign-in failed:', err);
+                showToast(err && err.message === 'auth-not-ready'
+                    ? 'המערכת עוד נטענת, נסה שוב בעוד רגע'
+                    : 'אימייל או סיסמה שגויים!', '❌');
             }
             return false;
         }
@@ -1970,7 +2054,7 @@
 
         async function sendChatMessage(e) {
             if (e) e.preventDefault();
-            if (localStorage.getItem('mac_reporter_auth') !== 'true') { openReportersAuth(); return false; }
+            if (!isReporterAuthed()) { openReportersAuth(); return false; }
             const nameInput = document.getElementById('chatReporterName');
             const textInput = document.getElementById('chatMessageText');
             const fileInput = document.getElementById('chatImageFileInput');
@@ -1993,7 +2077,11 @@
                 try {
                     const { collection, addDoc } = window.FB_SDK;
                     await addDoc(collection(window.db, "chatMessages"), newMsg);
-                } catch (err) {}
+                } catch (err) {
+                    console.error('Chat send failed:', err);
+                    showToast('ההודעה לא נשלחה לענן, בדוק חיבור ונסה שוב', '❌');
+                    return false;
+                }
             }
             if (textInput) textInput.value = '';
             if (urlInput) urlInput.value = '';
@@ -2024,11 +2112,11 @@
             area.innerHTML = msgs.map(m => `
                 <div class="bg-[#0f223d] p-3 rounded-xl border border-macYellow/30">
                     <div class="flex justify-between items-center mb-1">
-                        <span class="text-xs font-bold text-macYellow">🎙️ ${m.name}</span>
+                        <span class="text-xs font-bold text-macYellow">🎙️ ${escapeHtml(m.name)}</span>
                         <span class="text-[9px] text-gray-400">🕒 ${formatSmartTime(m.createdAt || m.id, m.time)}</span>
                     </div>
-                    ${m.text ? `<p class="text-xs text-white whitespace-pre-wrap">${m.text}</p>` : ''}
-                    ${m.image ? `<img src="${m.image}" class="mt-2 w-full max-h-48 object-cover rounded-lg border border-gray-700" onerror="this.style.display='none'">` : ''}
+                    ${m.text ? `<p class="text-xs text-white whitespace-pre-wrap">${escapeHtml(m.text)}</p>` : ''}
+                    ${m.image ? `<img src="${safeImageUrl(m.image)}" class="mt-2 w-full max-h-48 object-cover rounded-lg border border-gray-700" onerror="this.style.display='none'">` : ''}
                 </div>
             `).join('');
             area.scrollTop = area.scrollHeight;
@@ -2092,22 +2180,22 @@
             }
             grid.innerHTML = filtered.map(art => `
                 <div class="bg-[#07111e] border border-gray-800 rounded-2xl overflow-hidden shadow-xl hover:border-macYellow transition-all flex flex-col">
-                    <div onclick="openArticleView('${art.firebaseId || art.id}')" class="cursor-pointer">
-                        <img src="${art.image || 'https://placehold.co/600x400/002D62/FFD700?text=Maccabi'}" class="h-48 w-full object-cover" onerror="this.src='https://placehold.co/600x400/002D62/FFD700?text=Maccabi'">
+                    <div onclick="openArticleView('${escapeHtml(art.firebaseId || art.id)}')" class="cursor-pointer">
+                        <img src="${safeImageUrl(art.image, 'https://placehold.co/600x400/002D62/FFD700?text=Maccabi')}" class="h-48 w-full object-cover" onerror="this.src='https://placehold.co/600x400/002D62/FFD700?text=Maccabi'">
                     </div>
                     <div class="p-5 flex flex-col flex-grow">
                         <div class="flex gap-2 text-xs text-gray-400 mb-2 items-center flex-wrap">
                             <span class="text-macYellow font-bold">${art.dept === 'football' ? 'כדורגל' : 'כדורסל'}</span>
                             <span>•</span>
-                            <span class="whitespace-nowrap">${art.time || 'היום'}</span>
+                            <span class="whitespace-nowrap">${escapeHtml(art.time || 'היום')}</span>
                             <span>•</span>
-                            <span onclick="filterByAuthor('${art.author}')" class="text-macYellow font-bold cursor-pointer hover:underline">${art.author}</span>
+                            <span data-author="${escapeHtml(art.author)}" onclick="filterByAuthor(this.dataset.author)" class="text-macYellow font-bold cursor-pointer hover:underline">${escapeHtml(art.author)}</span>
                         </div>
-                        <h3 onclick="openArticleView('${art.firebaseId || art.id}')" class="text-lg font-bold text-white mb-2 line-clamp-2 cursor-pointer hover:text-macYellow">${art.title}</h3>
-                        <p class="text-sm text-gray-400 line-clamp-3 mb-4 flex-grow">${art.content}</p>
+                        <h3 onclick="openArticleView('${escapeHtml(art.firebaseId || art.id)}')" class="text-lg font-bold text-white mb-2 line-clamp-2 cursor-pointer hover:text-macYellow">${escapeHtml(art.title)}</h3>
+                        <p class="text-sm text-gray-400 line-clamp-3 mb-4 flex-grow">${escapeHtml(art.content)}</p>
                         <div class="flex justify-between items-center pt-2 border-t border-gray-800/80">
-                            <span onclick="openArticleView('${art.firebaseId || art.id}')" class="text-xs text-macYellow font-semibold cursor-pointer">קרא עוד ←</span>
-                            <button type="button" onclick="openStoryTemplateFromCard('${art.firebaseId || art.id}')" class="text-[11px] bg-gradient-to-r from-pink-600 to-yellow-500 text-white px-2.5 py-1 rounded-lg font-bold shadow hover:opacity-90 cursor-pointer">📸 תבנית סטורי</button>
+                            <span onclick="openArticleView('${escapeHtml(art.firebaseId || art.id)}')" class="text-xs text-macYellow font-semibold cursor-pointer">קרא עוד ←</span>
+                            <button type="button" onclick="openStoryTemplateFromCard('${escapeHtml(art.firebaseId || art.id)}')" class="text-[11px] bg-gradient-to-r from-pink-600 to-yellow-500 text-white px-2.5 py-1 rounded-lg font-bold shadow hover:opacity-90 cursor-pointer">📸 תבנית סטורי</button>
                         </div>
                     </div>
                 </div>
@@ -2165,8 +2253,8 @@
             }
             container.innerHTML = comments.map(c => `
                 <div class="bg-[#07111e] p-3 rounded-xl border border-gray-800">
-                    <div class="flex justify-between items-center mb-1"><span class="text-xs font-bold text-macYellow flex items-center gap-1.5">${c.author} ${getUserRankBadgeHTML(c.author)}</span><span class="text-[10px] text-gray-400">🕒 ${formatSmartTime(c.createdAt, c.time)}</span></div>
-                    <p class="text-sm text-gray-200">${c.text}</p>
+                    <div class="flex justify-between items-center mb-1"><span class="text-xs font-bold text-macYellow flex items-center gap-1.5">${escapeHtml(c.author)} ${getUserRankBadgeHTML(c.author)}</span><span class="text-[10px] text-gray-400">🕒 ${formatSmartTime(c.createdAt, c.time)}</span></div>
+                    <p class="text-sm text-gray-200">${escapeHtml(c.text)}</p>
                 </div>
             `).join('');
         }
@@ -2445,9 +2533,9 @@
             container.innerHTML = stories.map((story, idx) => `
                 <div onclick="openStoryViewer(${idx})" class="flex flex-col items-center gap-1 shrink-0 cursor-pointer">
                     <div class="w-16 h-16 rounded-full p-0.5 bg-gradient-to-tr from-macYellow to-blue-600 flex items-center justify-center shadow-md">
-                        <img src="${story.avatar || 'https://placehold.co/100x100/002D62/FFD700?text=M'}" class="w-full h-full rounded-full object-cover border-2 border-[#07111e]">
+                        <img src="${safeImageUrl(story.avatar, 'https://placehold.co/100x100/002D62/FFD700?text=M')}" class="w-full h-full rounded-full object-cover border-2 border-[#07111e]">
                     </div>
-                    <span class="text-[11px] font-semibold text-gray-300 max-w-[64px] truncate">${story.author}</span>
+                    <span class="text-[11px] font-semibold text-gray-300 max-w-[64px] truncate">${escapeHtml(story.author)}</span>
                 </div>
             `).join('');
         }
@@ -2572,9 +2660,9 @@
                     <div class="bg-[#0f223d] border border-gray-700 rounded-2xl p-4 shadow-lg">
                         <div class="flex items-center justify-between gap-3 mb-3">
                             <div class="flex items-center gap-3">
-                                <img src="${p.avatar || 'https://placehold.co/100x100/002D62/FFD700?text=M'}" class="w-10 h-10 rounded-full object-cover border border-macYellow">
+                                <img src="${safeImageUrl(p.avatar, 'https://placehold.co/100x100/002D62/FFD700?text=M')}" class="w-10 h-10 rounded-full object-cover border border-macYellow">
                                 <div>
-                                    <h4 class="text-sm font-bold text-white flex items-center gap-1.5">${p.author} ${getUserRankBadgeHTML(p.author)}</h4>
+                                    <h4 class="text-sm font-bold text-white flex items-center gap-1.5">${escapeHtml(p.author)} ${getUserRankBadgeHTML(p.author)}</h4>
                                     <span class="text-[10px] text-gray-400">🕒 ${formatSmartTime(p.createdAt || p.id, p.time)}</span>
                                 </div>
                             </div>
@@ -2582,13 +2670,13 @@
                                 ❤️ <span>${likesList.length}</span>
                             </button>
                         </div>
-                        <p class="text-sm text-gray-200 mb-3 whitespace-pre-wrap">${p.text}</p>
-                        <img src="${p.image}" class="w-full h-64 object-cover rounded-xl border border-gray-800 mb-3">
+                        <p class="text-sm text-gray-200 mb-3 whitespace-pre-wrap">${escapeHtml(p.text)}</p>
+                        <img src="${safeImageUrl(p.image)}" class="w-full h-64 object-cover rounded-xl border border-gray-800 mb-3">
                         <div class="border-t border-gray-800 pt-3 space-y-2">
                             <div class="space-y-1.5 max-h-36 overflow-y-auto">
                                 ${comments.map(c => `
                                     <div class="bg-[#07111e] px-3 py-1.5 rounded-lg border border-gray-800 flex justify-between items-start gap-2">
-                                        <div><span class="text-xs font-bold text-macYellow">${c.author}: </span><span class="text-xs text-gray-200">${c.text}</span></div>
+                                        <div><span class="text-xs font-bold text-macYellow">${escapeHtml(c.author)}: </span><span class="text-xs text-gray-200">${escapeHtml(c.text)}</span></div>
                                         <span class="text-[9px] text-gray-400 shrink-0">🕒 ${formatSmartTime(c.createdAt, c.time)}</span>
                                     </div>
                                 `).join('')}
@@ -2672,7 +2760,7 @@
             if (!c) return;
             const q = (document.getElementById('searchFriendInput')?.value || '').trim().toLowerCase();
             const users = getAllRegisteredUsers().filter(u => !q || u.toLowerCase().includes(q));
-            c.innerHTML = users.length === 0 ? '<p class="text-xs text-gray-500 text-center">אין משתמשים רשומים.</p>' : users.map(u => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 text-sm font-bold text-white flex justify-between items-center"><span>${u}</span>${getUserRankBadgeHTML(u)}</div>`).join('');
+            c.innerHTML = users.length === 0 ? '<p class="text-xs text-gray-500 text-center">אין משתמשים רשומים.</p>' : users.map(u => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 text-sm font-bold text-white flex justify-between items-center"><span>${escapeHtml(u)}</span>${getUserRankBadgeHTML(u)}</div>`).join('');
         }
 
         async function loadFanIdeas() {
@@ -2695,7 +2783,7 @@
                 const count = Math.max(Number(i.likes || 0), likedBy.length);
                 return `
                     <div class="bg-[#0f223d] border border-gray-700 rounded-xl p-4 flex justify-between items-center gap-3">
-                        <div><span class="text-xs font-bold text-macYellow">${i.author}</span><p class="text-sm text-white">${i.text}</p></div>
+                        <div><span class="text-xs font-bold text-macYellow">${escapeHtml(i.author)}</span><p class="text-sm text-white">${escapeHtml(i.text)}</p></div>
                         <button onclick="likeFanIdea(${i.id})" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer shrink-0 ${hasLiked ? 'bg-macYellow text-black border-macYellow' : 'bg-[#07111e] text-macYellow border-gray-700 hover:border-macYellow'}">👍 ${count} ${hasLiked ? '✓' : ''}</button>
                     </div>
                 `;
@@ -2765,15 +2853,15 @@
             c.innerHTML = highlights.map(h => `
                 <div class="bg-[#0f223d] p-5 rounded-xl border border-gray-700 flex flex-col justify-between gap-3">
                     <div>
-                        <span class="text-[10px] text-macYellow font-bold bg-black/40 px-2 py-1 rounded">${h.league}</span>
+                        <span class="text-[10px] text-macYellow font-bold bg-black/40 px-2 py-1 rounded">${escapeHtml(h.league)}</span>
                         <div class="flex items-center justify-center gap-3 my-3">
-                            <img src="${h.imageUrl1 || 'https://placehold.co/150x150/002D62/FFD700?text=MTA'}" class="w-12 h-12 rounded-full object-cover border border-macYellow bg-white">
+                            <img src="${safeImageUrl(h.imageUrl1, 'https://placehold.co/150x150/002D62/FFD700?text=MTA')}" class="w-12 h-12 rounded-full object-cover border border-macYellow bg-white">
                             <span class="text-white font-black">VS</span>
-                            <img src="${h.imageUrl2 || 'https://placehold.co/150x150/ffffff/000000?text=VS'}" class="w-12 h-12 rounded-full object-cover border border-gray-500 bg-white">
+                            <img src="${safeImageUrl(h.imageUrl2, 'https://placehold.co/150x150/ffffff/000000?text=VS')}" class="w-12 h-12 rounded-full object-cover border border-gray-500 bg-white">
                         </div>
-                        <h4 class="text-white font-black text-center">${h.title}</h4>
+                        <h4 class="text-white font-black text-center">${escapeHtml(h.title)}</h4>
                     </div>
-                    <button onclick="openVideoModal('${h.videoUrl}')" class="w-full bg-red-600 hover:bg-red-500 text-white py-2 rounded-lg text-sm font-bold cursor-pointer">צפה בתקציר</button>
+                    <button data-url="${escapeHtml(h.videoUrl)}" onclick="openVideoModal(this.dataset.url)" class="w-full bg-red-600 hover:bg-red-500 text-white py-2 rounded-lg text-sm font-bold cursor-pointer">צפה בתקציר</button>
                 </div>
             `).join('');
         }
@@ -2834,7 +2922,7 @@
                 return `
                     <div class="bg-[#0f223d] p-5 rounded-2xl border border-gray-700">
                         <div class="flex justify-between items-center mb-3 gap-2 flex-wrap">
-                            <h4 class="text-white font-bold text-base">${p.question}</h4>
+                            <h4 class="text-white font-bold text-base">${escapeHtml(p.question)}</h4>
                             <div class="flex items-center gap-2">
                                 ${p.archived ? `<span class="text-[11px] bg-amber-500/20 border border-macYellow text-macYellow font-bold px-2.5 py-0.5 rounded-full">🗄️ סקר סגור</span>` : ''}
                                 ${hasVoted ? `<span class="text-[11px] bg-green-600/30 border border-green-500 text-green-300 font-bold px-2.5 py-0.5 rounded-full shrink-0">✅ הצבעת (${totalVotes} קולות)</span>` : `<span class="text-[11px] text-gray-400 shrink-0">${totalVotes} הצבעות</span>`}
@@ -2848,7 +2936,7 @@
                                     <div onclick="votePoll(${p.id}, ${idx})" class="bg-[#07111e] border ${isMyPick ? 'border-macYellow' : 'border-gray-700 hover:border-macYellow'} p-3 rounded-xl ${hasVoted || p.archived ? 'cursor-default' : 'cursor-pointer'} relative overflow-hidden">
                                         <div class="absolute top-0 right-0 bottom-0 ${isMyPick ? 'bg-macYellow/25' : 'bg-macBlue/40'}" style="width:${pct}%"></div>
                                         <div class="flex justify-between relative z-10 text-sm font-semibold text-white">
-                                            <span>${opt.text} ${isMyPick ? '<strong class="text-macYellow text-xs">(הבחירה שלך ✓)</strong>' : ''}</span>
+                                            <span>${escapeHtml(opt.text)} ${isMyPick ? '<strong class="text-macYellow text-xs">(הבחירה שלך ✓)</strong>' : ''}</span>
                                             <span class="text-macYellow">${opt.votes || 0} (${pct}%)</span>
                                         </div>
                                     </div>
@@ -3093,7 +3181,7 @@
                             <img src="${imgUrl}" class="w-full h-full object-cover object-top" onerror="this.src='https://placehold.co/120x120/002D62/FFD700?text=M'">
                             ${numBadge ? `<span class="absolute bottom-0 right-0 bg-macYellow text-black text-[9px] font-black px-1 rounded-tl">${numBadge}</span>` : ''}
                         </div>
-                        <span class="mt-1 bg-[#07111e]/95 border border-macYellow/50 text-white text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-lg shadow whitespace-nowrap max-w-[92px] truncate">${shortName}</span>
+                        <span class="mt-1 bg-[#07111e]/95 border border-macYellow/50 text-white text-[10px] sm:text-[11px] font-black px-2 py-0.5 rounded-lg shadow whitespace-nowrap max-w-[92px] truncate">${escapeHtml(shortName)}</span>
                     </div>
                 `;
             }).join('');
@@ -3104,11 +3192,11 @@
             area.innerHTML = `
                 <div class="bg-[#0f223d] border border-macYellow/40 rounded-2xl p-4 mb-6 flex flex-col md:flex-row justify-between items-center gap-3">
                     <div>
-                        <span class="text-xs text-macYellow font-bold">${cfg.competition}</span>
-                        <h4 class="text-xl font-black text-white mt-0.5">מכבי תל אביב 🆚 ${cfg.opponent}</h4>
+                        <span class="text-xs text-macYellow font-bold">${escapeHtml(cfg.competition)}</span>
+                        <h4 class="text-xl font-black text-white mt-0.5">מכבי תל אביב 🆚 ${escapeHtml(cfg.opponent)}</h4>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap">
-                        <span class="px-3 py-1 rounded-full text-xs font-black bg-macBlue border border-macYellow/40 text-white">📐 מערך: ${formationObj.label}</span>
+                        <span class="px-3 py-1 rounded-full text-xs font-black bg-macBlue border border-macYellow/40 text-white">📐 מערך: ${escapeHtml(formationObj.label)}</span>
                         <span class="px-3 py-1 rounded-full text-xs font-black ${officialPublished ? 'bg-macYellow text-black' : 'bg-[#07111e] border border-macYellow/50 text-macYellow'}">
                             ${sport === 'basketball' ? (officialPublished ? '📋 חמישייה רשמית פותחת' : '🟡 חמישייה משוערת') : (officialPublished ? '📋 הרכב רשמי פותח' : '🟡 הרכב משוער')}
                         </span>
@@ -3132,16 +3220,16 @@
                     <div class="lg:col-span-5 flex flex-col gap-4">
                         <div class="bg-[#0f223d] border border-gray-700 rounded-2xl p-4 shadow-lg">
                             <h5 class="text-sm font-black text-macYellow mb-2">📚 יידעון ועובדות לקראת המשחק</h5>
-                            <div class="text-xs text-gray-200 leading-relaxed whitespace-pre-line">${cfg.facts}</div>
+                            <div class="text-xs text-gray-200 leading-relaxed whitespace-pre-line">${escapeHtml(cfg.facts)}</div>
                         </div>
                         <div class="bg-[#0f223d] border border-red-500/40 rounded-2xl p-4 shadow-lg">
                             <h5 class="text-sm font-black text-red-400 mb-1">🚑 מצבת סגל, פצועים וחיסורים</h5>
-                            <p class="text-xs text-gray-200">${cfg.missingPlayers}</p>
+                            <p class="text-xs text-gray-200">${escapeHtml(cfg.missingPlayers)}</p>
                         </div>
                         <div class="bg-gradient-to-br from-[#002D62] to-[#0a192f] border border-macYellow/60 rounded-2xl p-4 shadow-xl">
                             <div class="flex justify-between items-center mb-3 flex-wrap gap-2">
                                 <h5 class="text-sm font-black text-white">🤖 סימולטור AI ומדד עוצמה</h5>
-                                <span class="text-[10px] bg-black/50 text-macYellow font-bold px-2.5 py-1 rounded-full">מדד: מכבי ${macP} 🆚 ${cfg.opponent} ${oppP}</span>
+                                <span class="text-[10px] bg-black/50 text-macYellow font-bold px-2.5 py-1 rounded-full">מדד: מכבי ${macP} 🆚 ${escapeHtml(cfg.opponent)} ${oppP}</span>
                             </div>
                             <div id="matchSimulationResultBox" class="bg-[#07111e]/90 border border-gray-700 rounded-xl p-3 mb-3"></div>
                             <button onclick="runMatchComputerSimulation(false)" class="w-full bg-macYellow hover:bg-yellow-400 text-black py-2.5 rounded-xl text-xs font-black shadow transition-all cursor-pointer">🌐 הפעל סימולטור AI וחישוב תוצאה משוערת</button>
@@ -3179,7 +3267,7 @@
             box.innerHTML = `
                 <div class="text-center">
                     <span class="text-xs text-macYellow font-bold">🎯 תוצאה משוערת:</span>
-                    <div class="text-2xl font-black text-white my-2">מכבי ת"א <span class="text-macYellow">${macScore}</span> - <span class="text-gray-300">${oppScore}</span> ${cfg.opponent}</div>
+                    <div class="text-2xl font-black text-white my-2">מכבי ת"א <span class="text-macYellow">${macScore}</span> - <span class="text-gray-300">${oppScore}</span> ${escapeHtml(cfg.opponent)}</div>
                     <div class="flex justify-between text-[11px] text-gray-300 px-1 mb-1">
                         <span>סיכוי ניצחון מכבי: <strong class="text-macYellow">${winProb}%</strong></span>
                         <span>מדד עוצמה: <strong class="text-white">${macP} לעומת ${oppP}</strong></span>
@@ -3257,8 +3345,8 @@
                     </div>
                     <form onsubmit="saveAdminMatchZoneFull(event, '${sport}')" class="bg-[#07111e] p-4 rounded-2xl border border-gray-700 space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <input type="text" id="mzOppInput" value="${cfg.opponent.replace(/"/g, '&quot;')}" required placeholder="שם היריבה..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
-                            <input type="text" id="mzCompInput" value="${cfg.competition.replace(/"/g, '&quot;')}" required placeholder="מסגרת ואצטדיון..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
+                            <input type="text" id="mzOppInput" value="${escapeHtml(cfg.opponent)}" required placeholder="שם היריבה..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
+                            <input type="text" id="mzCompInput" value="${escapeHtml(cfg.competition)}" required placeholder="מסגרת ואצטדיון..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs outline-none">
                         </div>
                         <div class="bg-[#0f223d] border border-gray-700 rounded-xl p-3.5 space-y-3">
                             <div class="flex flex-wrap justify-between items-center gap-2">
@@ -3267,7 +3355,7 @@
                                     <button type="button" onclick="switchAdminLineupEditMode('official')" class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer ${adminMzEditLineupMode === 'official' ? 'bg-macYellow text-black' : 'bg-[#07111e] text-gray-300'}">✏️ הרכב רשמי פותח</button>
                                 </div>
                                 <select onchange="updateMatchZoneFormation('${sport}', this.value)" class="bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs font-bold outline-none">
-                                    ${Object.entries(sportFormations).map(([key, obj]) => `<option value="${key}" ${key === currentEditingFormation ? 'selected' : ''}>${obj.label}</option>`).join('')}
+                                    ${Object.entries(sportFormations).map(([key, obj]) => `<option value="${key}" ${key === currentEditingFormation ? 'selected' : ''}>${escapeHtml(obj.label)}</option>`).join('')}
                                 </select>
                             </div>
                             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
@@ -3275,12 +3363,12 @@
                                     const currentVal = currentEditingLineup[idx] || '';
                                     return `
                                         <div class="bg-[#07111e] p-2 rounded-lg border border-gray-800 space-y-1">
-                                            <label class="block text-[10px] text-macYellow font-bold">${lbl}:</label>
+                                            <label class="block text-[10px] text-macYellow font-bold">${escapeHtml(lbl)}:</label>
                                             <select onchange="updateMatchZonePlayerSlot('${sport}', ${idx}, this.value)" class="w-full bg-[#0f223d] border border-gray-600 rounded px-2 py-1 text-white text-[11px] outline-none">
-                                                ${currentVal ? `<option value="${currentVal}" selected>${currentVal}</option>` : ''}
-                                                ${roster.map(p => { const optLabel = `${p.name} #${p.number}`; return optLabel !== currentVal ? `<option value="${optLabel}">${optLabel}</option>` : ''; }).join('')}
+                                                ${currentVal ? `<option value="${escapeHtml(currentVal)}" selected>${escapeHtml(currentVal)}</option>` : ''}
+                                                ${roster.map(p => { const optLabel = `${escapeHtml(p.name)} #${escapeHtml(p.number)}`; return optLabel !== currentVal ? `<option value="${escapeHtml(optLabel)}">${escapeHtml(optLabel)}</option>` : ''; }).join('')}
                                             </select>
-                                            <input type="text" value="${currentVal.replace(/"/g, '&quot;')}" onchange="updateMatchZonePlayerSlot('${sport}', ${idx}, this.value.trim())" placeholder="שם #מספר..." class="w-full bg-[#0a192f] border border-gray-700 rounded px-2 py-1 text-gray-200 text-[10px]">
+                                            <input type="text" value="${escapeHtml(currentVal)}" onchange="updateMatchZonePlayerSlot('${sport}', ${idx}, this.value.trim())" placeholder="שם #מספר..." class="w-full bg-[#0a192f] border border-gray-700 rounded px-2 py-1 text-gray-200 text-[10px]">
                                         </div>
                                     `;
                                 }).join('')}
@@ -3294,8 +3382,8 @@
                                 </div>
                             </div>
                         </div>
-                        <input type="text" id="mzMissingInput" value="${(cfg.missingPlayers || '').replace(/"/g, '&quot;')}" placeholder="חיסורים ופצועים..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs">
-                        <textarea id="mzFactsInput" rows="3" class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs">${cfg.facts}</textarea>
+                        <input type="text" id="mzMissingInput" value="${escapeHtml(cfg.missingPlayers)}" placeholder="חיסורים ופצועים..." class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs">
+                        <textarea id="mzFactsInput" rows="3" class="w-full bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2 text-white text-xs">${escapeHtml(cfg.facts)}</textarea>
                         <div class="bg-[#0f223d]/80 border border-macYellow/50 rounded-xl p-3 space-y-2">
                             <label class="flex items-center gap-2 text-xs font-black text-macYellow cursor-pointer">
                                 <input type="checkbox" id="mzManualOverrideCheck" ${cfg.manualOverride ? 'checked' : ''} class="w-4 h-4 accent-yellow-400">
@@ -3461,14 +3549,14 @@
             grid.innerHTML = list.map(leg => `
                 <div onclick="openHofBioModal(${leg.id})" class="bg-[#0f223d] border-2 border-macYellow/40 hover:border-macYellow rounded-2xl p-5 shadow-xl flex flex-col items-center text-center cursor-pointer transition-all group">
                     <div class="relative w-36 h-36 rounded-2xl overflow-hidden border-2 border-macYellow shadow-lg mb-4 bg-[#07111e]">
-                        <img src="${leg.image}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/320x320/002D62/FFD700?text=${leg.number}'">
-                        <span class="absolute top-2 right-2 bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded-lg shadow">#${leg.number}</span>
+                        <img src="${safeImageUrl(leg.image)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform" onerror="this.src='https://placehold.co/320x320/002D62/FFD700?text=${escapeHtml(leg.number)}'">
+                        <span class="absolute top-2 right-2 bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded-lg shadow">#${escapeHtml(leg.number)}</span>
                         <span class="absolute bottom-2 left-2 bg-black/75 text-macYellow text-[10px] font-bold px-2 py-0.5 rounded">${leg.sport === 'basketball' ? '🏀 כדורסל' : '⚽ כדורגל'}</span>
                     </div>
-                    <h4 class="text-lg font-black text-white mb-1">${leg.name}</h4>
-                    <span class="text-[11px] text-gray-400 mb-2">שנים במכבי: ${leg.era || ''}</span>
-                    <p class="text-xs text-macYellow font-bold mb-3 line-clamp-2">🏆 ${leg.titles}</p>
-                    <p class="text-xs text-gray-300 line-clamp-3 mb-4">${leg.bio}</p>
+                    <h4 class="text-lg font-black text-white mb-1">${escapeHtml(leg.name)}</h4>
+                    <span class="text-[11px] text-gray-400 mb-2">שנים במכבי: ${escapeHtml(leg.era || '')}</span>
+                    <p class="text-xs text-macYellow font-bold mb-3 line-clamp-2">🏆 ${escapeHtml(leg.titles)}</p>
+                    <p class="text-xs text-gray-300 line-clamp-3 mb-4">${escapeHtml(leg.bio)}</p>
                     <span class="mt-auto bg-[#07111e] border border-macYellow/40 text-macYellow text-xs font-bold px-4 py-1.5 rounded-xl">קרא ביוגרפיה מלאה ←</span>
                 </div>
             `).join('');
@@ -3509,8 +3597,8 @@
                 : JSON.parse(localStorage.getItem('mac_stands_gallery') || '[{"id":301,"title":"תפאורת ענק בשער 11 בבלומפילד","match":"מכבי ת\\"א - מכבי חיפה","image":"https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcT3nbPISFlEax38-20fJVV6Vx3QJB7NWU8uLCHiQ3PAaMQPEbP_yA8ohrIZVSrnpbDdbmzZTyf6xM8Xv6M"}]');
             grid.innerHTML = list.map(item => `
                 <div class="bg-[#0f223d] border border-gray-700 rounded-2xl overflow-hidden">
-                    <img src="${item.image}" class="w-full h-48 object-cover">
-                    <div class="p-3"><h4 class="text-sm font-bold text-white">${item.title}</h4></div>
+                    <img src="${safeImageUrl(item.image)}" class="w-full h-48 object-cover">
+                    <div class="p-3"><h4 class="text-sm font-bold text-white">${escapeHtml(item.title)}</h4></div>
                 </div>
             `).join('');
         }
@@ -3606,21 +3694,21 @@
                 return `
                     <div class="bg-[#0f223d] border-2 border-macYellow/40 rounded-2xl p-5 shadow-xl flex flex-col gap-4">
                         <div class="flex flex-wrap justify-between items-center gap-2">
-                            <h4 class="text-lg font-black text-white">🎵 ${song.title}</h4>
+                            <h4 class="text-lg font-black text-white">🎵 ${escapeHtml(song.title)}</h4>
                             <div class="flex gap-2">
                                 <button onclick="startSmartSubtitles(${song.id})" class="bg-macYellow hover:bg-yellow-400 text-black px-3 py-1.5 rounded-xl text-xs font-black shadow cursor-pointer">🎤 הפעל כתוביות חכמות</button>
                                 <button onclick="stopSmartSubtitles(${song.id})" class="bg-gray-800 hover:bg-gray-700 text-gray-200 px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer">⏹️ עצור</button>
                             </div>
                         </div>
                         <div class="relative w-full aspect-video rounded-xl overflow-hidden border border-gray-700 bg-black">
-                            <iframe id="songIframe-${song.id}" class="w-full h-full" src="${embedUrl}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe id="songIframe-${song.id}" class="w-full h-full" src="${escapeHtml(embedUrl)}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </div>
                         <div class="bg-gradient-to-r from-[#002D62] via-[#07111e] to-[#002D62] border border-macYellow/60 rounded-xl p-3 text-center">
                             <span id="songSubStatus-${song.id}" class="block text-[10px] text-macYellow font-bold mb-1">⏸️ לחץ להפעלת סרטון + כתוביות מסונכרנות</span>
                             <div id="songActiveBanner-${song.id}" class="text-base md:text-lg font-black text-white min-h-[28px]">🎶 לחץ על "הפעל כתוביות חכמות" כדי לשיר עם הקהל</div>
                         </div>
                         <div class="bg-[#07111e] border border-gray-800 rounded-xl p-3 max-h-48 overflow-y-auto space-y-1 text-center">
-                            ${lines.map((line, i) => `<div id="songLine-${song.id}-${i}" class="py-1 px-2 text-sm text-gray-200 transition-all duration-300">${line}</div>`).join('')}
+                            ${lines.map((line, i) => `<div id="songLine-${song.id}-${i}" class="py-1 px-2 text-sm text-gray-200 transition-all duration-300">${escapeHtml(line)}</div>`).join('')}
                         </div>
                     </div>
                 `;
@@ -3738,15 +3826,15 @@
                     ? `יורוליג: ${p.euroPts || '0'} נק' • ווינר: ${p.winnerPts || '0'} נק'`
                     : `הופעות: ${p.appearances || 0} • שערים: ${p.goals || 0} • בישולים: ${p.assists || 0}`;
                 return `
-                    <div onclick="openPlayerStatsModal('${currentRosterSport}', '${playerId}')" class="bg-[#0f223d] border border-macYellow/50 hover:border-macYellow rounded-2xl overflow-hidden text-center cursor-pointer transition-all hover:scale-[1.02] shadow-lg flex flex-col">
-                        <img src="${playerImg}" alt="${p.name}" class="w-full h-auto max-h-64 object-contain bg-[#07111e]" onerror="this.onerror=null; this.src='${fallbackImg}'">
+                    <div onclick="openPlayerStatsModal('${currentRosterSport}', '${escapeHtml(playerId)}')" class="bg-[#0f223d] border border-macYellow/50 hover:border-macYellow rounded-2xl overflow-hidden text-center cursor-pointer transition-all hover:scale-[1.02] shadow-lg flex flex-col">
+                        <img src="${safeImageUrl(playerImg)}" alt="${escapeHtml(p.name)}" class="w-full h-auto max-h-64 object-contain bg-[#07111e]" onerror="this.onerror=null; this.src='${fallbackImg}'">
                         <div class="p-3 flex flex-col flex-grow">
                             <div>
-                                <span class="bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded">#${p.number || '0'}</span>
-                                ${p.pos ? `<span class="text-[11px] text-gray-300 mr-1">${p.pos}</span>` : ''}
+                                <span class="bg-macYellow text-black text-xs font-black px-2 py-0.5 rounded">#${escapeHtml(p.number || '0')}</span>
+                                ${p.pos ? `<span class="text-[11px] text-gray-300 mr-1">${escapeHtml(p.pos)}</span>` : ''}
                             </div>
-                            <h4 class="text-white font-bold mt-1.5">${p.name}</h4>
-                            <p class="text-[11px] text-macYellow font-semibold mt-1">${quickStat}</p>
+                            <h4 class="text-white font-bold mt-1.5">${escapeHtml(p.name)}</h4>
+                            <p class="text-[11px] text-macYellow font-semibold mt-1">${escapeHtml(quickStat)}</p>
                             <span class="mt-auto pt-2 text-[10px] bg-[#07111e] border border-gray-700 text-gray-300 py-1 rounded-lg">📊 לחץ לפירוט סטטיסטיקות</span>
                         </div>
                     </div>
@@ -3874,15 +3962,15 @@
             if (!p || !box) return;
             box.classList.remove('hidden');
             box.innerHTML = `
-                <form onsubmit="saveEditedRosterPlayerAdmin(event, '${playerId}')" class="bg-[#0f223d] border border-macYellow rounded-xl p-4 space-y-3">
+                <form onsubmit="saveEditedRosterPlayerAdmin(event, '${escapeHtml(playerId)}')" class="bg-[#0f223d] border border-macYellow rounded-xl p-4 space-y-3">
                     <div class="flex justify-between items-center">
-                        <h4 class="text-sm font-black text-macYellow">✏️ עריכת שחקן ותמונה: ${p.name}</h4>
+                        <h4 class="text-sm font-black text-macYellow">✏️ עריכת שחקן ותמונה: ${escapeHtml(p.name)}</h4>
                         <button type="button" onclick="document.getElementById('adminEditRosterPlayerBox').classList.add('hidden')" class="text-gray-400 hover:text-white text-xs font-bold">✕ ביטול</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
-                        <input type="text" id="editRosterName" value="${(p.name || '').replace(/"/g, '&quot;')}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
-                        <input type="text" id="editRosterNumber" value="${p.number || ''}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
-                        <input type="text" id="editRosterPos" value="${(p.pos || '').replace(/"/g, '&quot;')}" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editRosterName" value="${escapeHtml(p.name)}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editRosterNumber" value="${escapeHtml(p.number || '')}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editRosterPos" value="${escapeHtml(p.pos)}" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
                         <input type="number" id="editRosterApp" value="${p.appearances || 0}" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
                     </div>
                     ${sport === 'basketball' ? `
@@ -3903,9 +3991,9 @@
                     `}
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <input type="file" id="editRosterFile" accept="image/*" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
-                        <input type="url" id="editRosterUrl" value="${p.image && !p.image.startsWith('data:') ? p.image : ''}" placeholder="קישור חדש לתמונה..." class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="url" id="editRosterUrl" value="${escapeHtml(p.image && !p.image.startsWith('data:') ? p.image : '')}" placeholder="קישור חדש לתמונה..." class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
                     </div>
-                    <textarea id="editRosterStory" rows="3" placeholder="📖 סיפור השחקן..." class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">${p.story || ''}</textarea>
+                    <textarea id="editRosterStory" rows="3" placeholder="📖 סיפור השחקן..." class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">${escapeHtml(p.story || '')}</textarea>
                     <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-lg text-xs font-black cursor-pointer">💾 שמור שינויים לשחקן</button>
                 </form>
             `;
@@ -4114,18 +4202,18 @@
             if (!art || !box) return;
             box.classList.remove('hidden');
             box.innerHTML = `
-                <form onsubmit="saveEditedArticleAdmin(event, '${art.firebaseId || art.id}')" class="bg-[#0f223d] border border-macYellow rounded-xl p-4 space-y-3">
+                <form onsubmit="saveEditedArticleAdmin(event, '${escapeHtml(art.firebaseId || art.id)}')" class="bg-[#0f223d] border border-macYellow rounded-xl p-4 space-y-3">
                     <div class="flex justify-between items-center">
-                        <h4 class="text-sm font-black text-macYellow">✏️ עריכת כתבה: ${art.title}</h4>
+                        <h4 class="text-sm font-black text-macYellow">✏️ עריכת כתבה: ${escapeHtml(art.title)}</h4>
                         <button type="button" onclick="document.getElementById('adminEditArticleBox').classList.add('hidden')" class="text-gray-400 hover:text-white text-xs font-bold">✕ ביטול</button>
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <select id="editArtDept" class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs"><option value="football" ${art.dept === 'football' ? 'selected' : ''}>כדורגל</option><option value="basketball" ${art.dept === 'basketball' ? 'selected' : ''}>כדורסל</option></select>
-                        <input type="text" id="editArtAuthor" value="${(art.author || '').replace(/"/g, '&quot;')}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
-                        <input type="text" id="editArtTime" value="${(art.time || '').replace(/"/g, '&quot;')}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-macYellow text-xs">
+                        <input type="text" id="editArtAuthor" value="${escapeHtml(art.author)}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-white text-xs">
+                        <input type="text" id="editArtTime" value="${escapeHtml(art.time)}" required class="bg-[#07111e] border border-gray-600 rounded-lg px-2.5 py-1.5 text-macYellow text-xs">
                     </div>
-                    <input type="text" id="editArtTitle" value="${(art.title || '').replace(/"/g, '&quot;')}" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">
-                    <textarea id="editArtContent" rows="4" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">${art.content || ''}</textarea>
+                    <input type="text" id="editArtTitle" value="${escapeHtml(art.title)}" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">
+                    <textarea id="editArtContent" rows="4" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">${escapeHtml(art.content || '')}</textarea>
                     <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-lg text-xs font-black cursor-pointer">💾 שמור שינויים בכתבה</button>
                 </form>
             `;
@@ -4193,7 +4281,7 @@
             box.classList.remove('hidden');
             box.innerHTML = `
                 <form onsubmit="saveEditedPostAdmin(event, ${p.id})" class="bg-[#0f223d] border border-macYellow rounded-xl p-3 space-y-2">
-                    <textarea id="editPostTextVal" rows="3" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">${p.text || ''}</textarea>
+                    <textarea id="editPostTextVal" rows="3" required class="w-full bg-[#07111e] border border-gray-600 rounded-lg px-3 py-1.5 text-white text-xs">${escapeHtml(p.text || '')}</textarea>
                     <button type="submit" class="bg-macYellow text-black px-3 py-1 rounded text-xs font-black cursor-pointer">💾 שמור פוסט</button>
                 </form>
             `;
@@ -4267,13 +4355,13 @@
                         ${articles.map(art => `
                             <div class="bg-[#07111e] p-3 rounded-xl border border-gray-700 flex flex-col sm:flex-row justify-between sm:items-center gap-3">
                                 <div>
-                                    <h4 class="text-sm font-bold text-white">${art.title}</h4>
-                                    <span class="text-[11px] text-gray-400">מאת: ${art.author} • זמן מופיע: <strong class="text-macYellow">${art.time || 'היום'}</strong></span>
+                                    <h4 class="text-sm font-bold text-white">${escapeHtml(art.title)}</h4>
+                                    <span class="text-[11px] text-gray-400">מאת: ${escapeHtml(art.author)} • זמן מופיע: <strong class="text-macYellow">${escapeHtml(art.time || 'היום')}</strong></span>
                                 </div>
                                 <div class="flex gap-2 shrink-0 flex-wrap">
-                                    <button onclick="sendArticlePushByIdAdmin('${art.firebaseId || art.id}')" class="bg-macYellow text-black px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer">🔔 התראה</button>
-                                    <button onclick="openEditArticleAdmin('${art.firebaseId || art.id}')" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">✏️ ערוך</button>
-                                    <button onclick="deleteArticleAdmin('${art.firebaseId || art.id}')" class="bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">מחק</button>
+                                    <button onclick="sendArticlePushByIdAdmin('${escapeHtml(art.firebaseId || art.id)}')" class="bg-macYellow text-black px-3 py-1.5 rounded-lg text-xs font-black cursor-pointer">🔔 התראה</button>
+                                    <button onclick="openEditArticleAdmin('${escapeHtml(art.firebaseId || art.id)}')" class="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">✏️ ערוך</button>
+                                    <button onclick="deleteArticleAdmin('${escapeHtml(art.firebaseId || art.id)}')" class="bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">מחק</button>
                                 </div>
                             </div>
                         `).join('')}
@@ -4336,7 +4424,7 @@
                     <div class="space-y-2 max-h-48 overflow-y-auto">
                         ${list.map(leg => `
                             <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
-                                <span class="text-xs font-bold text-white">${leg.name} (#${leg.number})</span>
+                                <span class="text-xs font-bold text-white">${escapeHtml(leg.name)} (#${escapeHtml(leg.number)})</span>
                                 <div class="flex gap-1.5">
                                     <button onclick="openEditHofLegendAdmin(${leg.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button>
                                     <button onclick="deleteHofLegendAdmin(${leg.id})" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
@@ -4385,11 +4473,11 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div class="bg-[#07111e] p-3 rounded-xl border border-gray-700 space-y-2">
                                 <h4 class="text-xs font-bold text-macYellow">⚽ משחקי כדורגל:</h4>
-                                ${fbList.map(m => `<div class="bg-[#0f223d] p-2.5 rounded-lg flex justify-between items-center text-xs gap-2"><div><strong class="text-white block">${m.title}</strong><span class="text-[10px] text-gray-400">${m.targetDate}</span></div><div class="flex gap-1 shrink-0"><button onclick="openEditCountdownMatchAdmin('football', ${m.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCountdownMatch('football', ${m.id})" class="bg-red-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">מחק</button></div></div>`).join('')}
+                                ${fbList.map(m => `<div class="bg-[#0f223d] p-2.5 rounded-lg flex justify-between items-center text-xs gap-2"><div><strong class="text-white block">${escapeHtml(m.title)}</strong><span class="text-[10px] text-gray-400">${escapeHtml(m.targetDate)}</span></div><div class="flex gap-1 shrink-0"><button onclick="openEditCountdownMatchAdmin('football', ${m.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCountdownMatch('football', ${m.id})" class="bg-red-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">מחק</button></div></div>`).join('')}
                             </div>
                             <div class="bg-[#07111e] p-3 rounded-xl border border-gray-700 space-y-2">
                                 <h4 class="text-xs font-bold text-macYellow">🏀 משחקי כדורסל:</h4>
-                                ${bsList.map(m => `<div class="bg-[#0f223d] p-2.5 rounded-lg flex justify-between items-center text-xs gap-2"><div><strong class="text-white block">${m.title}</strong><span class="text-[10px] text-gray-400">${m.targetDate}</span></div><div class="flex gap-1 shrink-0"><button onclick="openEditCountdownMatchAdmin('basketball', ${m.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCountdownMatch('basketball', ${m.id})" class="bg-red-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">מחק</button></div></div>`).join('')}
+                                ${bsList.map(m => `<div class="bg-[#0f223d] p-2.5 rounded-lg flex justify-between items-center text-xs gap-2"><div><strong class="text-white block">${escapeHtml(m.title)}</strong><span class="text-[10px] text-gray-400">${escapeHtml(m.targetDate)}</span></div><div class="flex gap-1 shrink-0"><button onclick="openEditCountdownMatchAdmin('basketball', ${m.id})" class="bg-blue-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCountdownMatch('basketball', ${m.id})" class="bg-red-600 text-white px-2 py-1 rounded text-[10px] font-bold cursor-pointer">מחק</button></div></div>`).join('')}
                             </div>
                         </div>
                     </div>
@@ -4406,7 +4494,7 @@
                         <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-xl text-xs font-black cursor-pointer">💾 שמור תמונה בגלריה</button>
                     </form>
                     <div class="space-y-2 max-h-56 overflow-y-auto">
-                        ${list.map(item => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><div class="flex items-center gap-2"><img src="${item.image}" class="w-10 h-10 rounded object-cover"><span class="text-xs font-bold text-white">${item.title}</span></div><div class="flex gap-1.5"><button onclick="openEditGalleryItemAdmin(${item.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminGalleryItem(${item.id})" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
+                        ${list.map(item => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><div class="flex items-center gap-2"><img src="${safeImageUrl(item.image)}" class="w-10 h-10 rounded object-cover"><span class="text-xs font-bold text-white">${escapeHtml(item.title)}</span></div><div class="flex gap-1.5"><button onclick="openEditGalleryItemAdmin(${item.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminGalleryItem(${item.id})" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
                     </div>
                 `;
             } else if (tab === 'songs') {
@@ -4425,7 +4513,7 @@
                         <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-xl text-xs font-black cursor-pointer">💾 שמור שיר קהל</button>
                     </form>
                     <div class="space-y-2 max-h-52 overflow-y-auto">
-                        ${list.map(song => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><span class="text-xs font-bold text-white">🎵 ${song.title}</span><div class="flex gap-1.5"><button onclick="openEditCrowdSongAdmin(${song.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCrowdSong(${song.id})" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
+                        ${list.map(song => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><span class="text-xs font-bold text-white">🎵 ${escapeHtml(song.title)}</span><div class="flex gap-1.5"><button onclick="openEditCrowdSongAdmin(${song.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminCrowdSong(${song.id})" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
                     </div>
                 `;
             } else if (tab === 'highlights') {
@@ -4442,7 +4530,7 @@
                         <button type="submit" class="w-full bg-macYellow text-black py-2 rounded-xl text-xs font-black cursor-pointer">💾 שמור תקציר</button>
                     </form>
                     <div class="space-y-2 max-h-52 overflow-y-auto">
-                        ${list.map(h => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><span class="text-xs font-bold text-white">${h.title}</span><div class="flex gap-1.5"><button onclick="openEditHighlightAdmin('${h.firebaseId || h.id}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminHighlight('${h.firebaseId || h.id}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
+                        ${list.map(h => `<div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2"><span class="text-xs font-bold text-white">${escapeHtml(h.title)}</span><div class="flex gap-1.5"><button onclick="openEditHighlightAdmin('${escapeHtml(h.firebaseId || h.id)}')" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button><button onclick="deleteAdminHighlight('${escapeHtml(h.firebaseId || h.id)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button></div></div>`).join('')}
                     </div>
                 `;
             } else if (tab === 'polls') {
@@ -4459,11 +4547,11 @@
                     <div class="space-y-2 max-h-52 overflow-y-auto">
                         ${list.map(p => `
                             <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
-                                <span class="text-xs font-bold text-white">${p.question} ${p.archived ? '<span class="text-macYellow">(בארכיון)</span>' : ''}</span>
+                                <span class="text-xs font-bold text-white">${escapeHtml(p.question)} ${p.archived ? '<span class="text-macYellow">(בארכיון)</span>' : ''}</span>
                                 <div class="flex gap-1.5 shrink-0">
                                     <button onclick="openEditPollAdmin(${p.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button>
                                     <button onclick="toggleArchivePollAdmin(${p.id})" class="bg-gray-700 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">${p.archived ? 'החזר' : 'ארכיון'}</button>
-                                    <button onclick="deleteAdminPoll('${p.firebaseId || p.id}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
+                                    <button onclick="deleteAdminPoll('${escapeHtml(p.firebaseId || p.id)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
                                 </div>
                             </div>
                         `).join('')}
@@ -4476,8 +4564,8 @@
                     <div class="space-y-2 max-h-64 overflow-y-auto">
                         ${list.length === 0 ? '<p class="text-xs text-gray-500">אין סטוריז פעילים.</p>' : list.map(s => `
                             <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center">
-                                <span class="text-xs font-bold text-white">${s.author}: ${s.text || ''}</span>
-                                <button onclick="deleteAdminStory('${s.firebaseId || s.id}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
+                                <span class="text-xs font-bold text-white">${escapeHtml(s.author)}: ${escapeHtml(s.text || '')}</span>
+                                <button onclick="deleteAdminStory('${escapeHtml(s.firebaseId || s.id)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
                             </div>
                         `).join('')}
                     </div>
@@ -4490,10 +4578,10 @@
                     <div class="space-y-2 max-h-64 overflow-y-auto">
                         ${list.length === 0 ? '<p class="text-xs text-gray-500">אין פוסטים קבועים.</p>' : list.map(p => `
                             <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
-                                <span class="text-xs font-bold text-white truncate max-w-md">${p.author}: ${p.text || ''}</span>
+                                <span class="text-xs font-bold text-white truncate max-w-md">${escapeHtml(p.author)}: ${escapeHtml(p.text || '')}</span>
                                 <div class="flex gap-1.5 shrink-0">
                                     <button onclick="openEditPostAdmin(${p.id})" class="bg-blue-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">✏️ ערוך</button>
-                                    <button onclick="deleteAdminPost('${p.firebaseId || p.id}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
+                                    <button onclick="deleteAdminPost('${escapeHtml(p.firebaseId || p.id)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
                                 </div>
                             </div>
                         `).join('')}
@@ -4506,8 +4594,8 @@
                     <div class="space-y-2 max-h-64 overflow-y-auto">
                         ${list.length === 0 ? '<p class="text-xs text-gray-500">אין רעיונות כרגע.</p>' : list.map(i => `
                             <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center">
-                                <span class="text-xs font-bold text-white">${i.author}: ${i.text}</span>
-                                <button onclick="deleteAdminIdea('${i.firebaseId || i.id}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
+                                <span class="text-xs font-bold text-white">${escapeHtml(i.author)}: ${escapeHtml(i.text)}</span>
+                                <button onclick="deleteAdminIdea('${escapeHtml(i.firebaseId || i.id)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
                             </div>
                         `).join('')}
                     </div>
@@ -4564,12 +4652,12 @@
                             return `
                                 <div class="bg-[#07111e] p-2.5 rounded-xl border border-gray-700 flex justify-between items-center gap-2">
                                     <div class="flex items-center gap-2">
-                                        <img src="${p.image || 'https://placehold.co/80x80/002D62/FFD700?text=M'}" class="w-8 h-8 rounded-full object-cover">
-                                        <span class="text-xs font-bold text-white">#${p.number} - ${p.name}</span>
+                                        <img src="${safeImageUrl(p.image, 'https://placehold.co/80x80/002D62/FFD700?text=M')}" class="w-8 h-8 rounded-full object-cover">
+                                        <span class="text-xs font-bold text-white">#${escapeHtml(p.number)} - ${escapeHtml(p.name)}</span>
                                     </div>
                                     <div class="flex gap-1.5">
-                                        <button onclick="openEditRosterPlayerAdmin('${pid}')" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">📊 ערוך</button>
-                                        <button onclick="deleteAdminRosterPlayer('${pid}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
+                                        <button onclick="openEditRosterPlayerAdmin('${escapeHtml(pid)}')" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">📊 ערוך</button>
+                                        <button onclick="deleteAdminRosterPlayer('${escapeHtml(pid)}')" class="bg-red-600 text-white px-2.5 py-1 rounded text-xs font-bold cursor-pointer">מחק</button>
                                     </div>
                                 </div>
                             `;
