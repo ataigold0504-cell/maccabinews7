@@ -3653,15 +3653,26 @@
             ];
         }
 
+        function dedupeRoster(list) {
+            const seen = new Map();
+            (list || []).forEach(p => {
+                const key = `${(p.name || '').trim()}|${p.number || ''}`;
+                const prev = seen.get(key);
+                if (!prev || (!prev.image && p.image)) seen.set(key, p);
+            });
+            return [...seen.values()];
+        }
+
         function getRosterListSync(sport) {
             const mem = sport === 'basketball' ? memRosterBasketball : memRosterFootball;
-            if (mem && mem.length > 0) return mem;
+            if (mem && mem.length > 0) return dedupeRoster(mem);
             const key = sport === 'basketball' ? 'mac_roster_basketball' : 'mac_roster_football';
             const isCustom = localStorage.getItem(`${key}_custom`) === 'true';
             let roster = JSON.parse(localStorage.getItem(key) || 'null');
             if (!roster) {
                 roster = isCustom ? [] : getDefaultRoster(sport);
             }
+            roster = dedupeRoster(roster);
             if (sport === 'basketball') memRosterBasketball = roster;
             else memRosterFootball = roster;
             return roster;
