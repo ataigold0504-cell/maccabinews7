@@ -24,6 +24,10 @@ input:focus{outline:2px solid #FFD700}
 .bar{height:14px;background:#0f223d;border-radius:999px;overflow:hidden;border:1px solid #374151}
 .bar>div{height:100%;background:linear-gradient(90deg,#002D62,#FFD700);transition:width .3s}
 .bar.over>div{background:#FFD700}
+.pcard{background:#0f223d;border:1px solid #374151;border-radius:14px;padding:10px;cursor:pointer;text-align:right;width:100%}
+.pcard:hover{border-color:rgba(255,215,0,.6)}
+.pcard.on{background:#002D62;border-color:#FFD700;box-shadow:0 0 0 1px #FFD700 inset}
+.pcard input{padding:6px 8px;border-radius:8px}
 </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -40,8 +44,8 @@ input:focus{outline:2px solid #FFD700}
 <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
   <section class="bg-gradient-to-br from-[#07111e] via-[#0b1f3a] to-[#07111e] border-2 border-macYellow/50 rounded-2xl p-6 shadow-2xl mb-6 text-center">
     <h1 class="text-3xl md:text-4xl font-black text-white">הסגל של מכבי</h1>
-    <p class="text-gray-300 mt-2 font-semibold">בנו את הסגל לעונה הבאה: 12 שחקנים, תקציב אחד. שחקנים שמסיימים חוזה, בבייאאוט או יעדים ריאליים.</p>
-    <p class="text-xs text-gray-400 mt-2">המחירים והדירוגים משוערים, בשביל המשחק בלבד.</p>
+    <p class="text-gray-300 mt-2 font-semibold">בנו את הסגל לעונה הבאה: אתם קובעים את התקציב וכמה כל שחקן עולה. בחרו כמה שחקנים שתרצו בכל עמדה, מומלץ 10 עד 15 בסגל.</p>
+    <p class="text-xs text-gray-400 mt-2">הערכת השוק היא הצעה בלבד ולא מחיר מדויק. אפשר לשנות את המחיר של כל שחקן ידנית.</p>
     <div class="grid grid-cols-3 gap-3 mt-5 max-w-xl mx-auto">
       <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">תקציב</div><div id="budgetBox" class="text-xl font-black text-macYellow">$18.5M</div></div>
       <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">נשאר</div><div id="leftBox" class="text-xl font-black text-white">$18.5M</div></div>
@@ -82,7 +86,14 @@ input:focus{outline:2px solid #FFD700}
     <div id="cpList" class="flex flex-wrap gap-2 mt-3"></div>
   </section>
 
-  <div id="positions" class="grid md:grid-cols-2 gap-4"></div>
+  <section class="bg-[#07111e] border border-gray-800 rounded-2xl p-4 shadow-xl mb-4">
+    <div class="flex flex-wrap gap-2 items-center">
+      <input id="searchInput" type="text" placeholder="חפשו שחקן..." class="flex-1 min-w-[180px]">
+      <button id="resetPricesBtn" class="bg-[#0f223d] border border-gray-600 text-white font-black px-4 py-2.5 rounded-xl shrink-0">אפסו למחירי הערכת שוק</button>
+    </div>
+    <p class="text-xs text-gray-400 font-semibold mt-2">לחצו על שחקן כדי לבחור או להסיר. המחיר בתיבה הוא המחיר שלכם, הערכת השוק לידו היא רק הצעה.</p>
+  </section>
+  <div id="positions" class="space-y-4"></div>
 
   <section class="bg-[#07111e] border border-gray-800 rounded-2xl p-6 shadow-xl mt-6 text-center">
     <div class="flex flex-wrap justify-center gap-3">
@@ -90,7 +101,7 @@ input:focus{outline:2px solid #FFD700}
       <button id="randomBtn" class="bg-macBlue text-white font-black px-6 py-3 rounded-xl shadow border border-macYellow/50">סגל אקראי בתקציב</button>
       <button id="clearBtn" class="bg-[#0f223d] text-white font-black px-6 py-3 rounded-xl shadow border border-gray-600">נקו הכול</button>
     </div>
-    <p id="shareMsg" class="text-sm text-gray-400 mt-3 font-semibold">מלאו 12 שחקנים בתוך התקציב כדי ליצור תמונה.</p>
+    <p id="shareMsg" class="text-sm text-gray-400 mt-3 font-semibold">בחרו 10 עד 15 שחקנים בתוך התקציב כדי ליצור תמונה.</p>
     <img id="preview" alt="הסגל שלי" class="hidden mx-auto mt-4 rounded-2xl border-2 border-macYellow/50 max-w-full w-[420px] shadow-2xl">
     <div class="mt-4"><a id="downloadLink" class="hidden bg-macBlue text-white font-black px-6 py-3 rounded-xl border border-macYellow/50 inline-block" download="maccabi-squad.png">הורידו את התמונה</a></div>
   </section>
@@ -101,152 +112,212 @@ input:focus{outline:2px solid #FFD700}
 <script>
 let BUDGET=18.5;
 try{const b=parseFloat(localStorage.getItem('mn-squad-budget'));if(b>0)BUDGET=b}catch(e){}
-const POS=[{n:1,t:'רכז',slots:3},{n:2,t:'קלע',slots:2},{n:3,t:'סמול פורוורד',slots:3},{n:4,t:'פאוור פורוורד',slots:2},{n:5,t:'סנטר',slots:2}];
+const POS=[{n:1,t:'רכז'},{n:2,t:'קלע'},{n:3,t:'סמול פורוורד'},{n:4,t:'פאוור פורוורד'},{n:5,t:'סנטר'}];
 // price = estimated salary + buyout in $M, rating = game rating
 const PLAYERS=[
  // 1
- {name:'קארליק ג׳ונס',pos:1,price:2.6,rating:90,tag:'יעד',team:'פרטיזן'},
- {name:'ים מדר',pos:1,price:2.0,rating:86,tag:'במכבי',team:'מכבי ת״א'},
- {name:'תמיר בלאט',pos:1,price:1.6,rating:84,tag:'בייאאוט',team:'הפועל ת״א'},
- {name:'ג׳ימי קלארק',pos:1,price:1.0,rating:82,tag:'במכבי',team:'מכבי ת״א'},
- {name:'ג׳ון דיברתולומיאו',pos:1,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
- {name:'עמית עבו',pos:1,price:0.2,rating:70,tag:'במכבי',team:'מכבי ת״א'},
- {name:'סילבן פרנסיסקו',pos:1,price:1.8,rating:85,tag:'מסיים חוזה',team:'ז׳לגיריס'},
+ {id:'b0',name:'קארליק ג׳ונס',pos:1,price:2.6,rating:90,tag:'יעד',team:'פרטיזן'},
+ {id:'b1',name:'ים מדר',pos:1,price:2.0,rating:86,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b2',name:'תמיר בלאט',pos:1,price:1.6,rating:84,tag:'בייאאוט',team:'הפועל ת״א'},
+ {id:'b3',name:'ג׳ימי קלארק',pos:1,price:1.0,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b4',name:'ג׳ון דיברתולומיאו',pos:1,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b5',name:'עמית עבו',pos:1,price:0.2,rating:70,tag:'במכבי',team:'מכבי ת״א'},
  // 2
- {name:'ווייד בולדווין',pos:2,price:2.8,rating:90,tag:'יעד',team:'פנרבחצ׳ה'},
- {name:'קווין פאנטר',pos:2,price:2.7,rating:89,tag:'יעד',team:'ברצלונה'},
- {name:'איפה לונדברג',pos:2,price:1.8,rating:83,tag:'במכבי',team:'מכבי ת״א'},
- {name:'קמאר בולדווין',pos:2,price:1.0,rating:80,tag:'במכבי',team:'מכבי ת״א'},
- {name:'קיטון וואלס',pos:2,price:1.2,rating:80,tag:'במכבי',team:'מכבי ת״א'},
- {name:'מרקוס הווארד',pos:2,price:1.7,rating:84,tag:'מסיים חוזה',team:'בסקוניה'},
- {name:'טיילר דורסי',pos:2,price:1.4,rating:82,tag:'מסיים חוזה',team:'אולימפיאקוס'},
+ {id:'b7',name:'ווייד בולדווין',pos:2,price:2.8,rating:90,tag:'יעד',team:'פנרבחצ׳ה'},
+ {id:'b8',name:'קווין פאנטר',pos:2,price:2.7,rating:89,tag:'יעד',team:'ברצלונה'},
+ {id:'b9',name:'איפה לונדברג',pos:2,price:1.8,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b10',name:'קמאר בולדווין',pos:2,price:1.0,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b11',name:'קיטון וואלס',pos:2,price:1.2,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b12',name:'מרקוס הווארד',pos:2,price:1.7,rating:84,tag:'מסיים חוזה',team:'בסקוניה'},
+ {id:'b13',name:'טיילר דורסי',pos:2,price:1.4,rating:82,tag:'מסיים חוזה',team:'אולימפיאקוס'},
  // 3
- {name:'נייג׳ל הייז־דייוויס',pos:3,price:2.9,rating:90,tag:'יעד',team:'פנאתינייקוס'},
- {name:'אושיי בריסט',pos:3,price:1.5,rating:82,tag:'במכבי',team:'מכבי ת״א'},
- {name:'בונזי קולסון',pos:3,price:1.5,rating:83,tag:'במכבי',team:'מכבי ת״א'},
- {name:'גור לביא',pos:3,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
- {name:'וויל ריימן',pos:3,price:0.4,rating:72,tag:'במכבי',team:'מכבי ת״א'},
- {name:'דז׳נן מוסא',pos:3,price:2.2,rating:87,tag:'יעד',team:'דובאי'},
- {name:'אלק פיטרס',pos:3,price:1.6,rating:84,tag:'מסיים חוזה',team:'אולימפיאקוס'},
+ {id:'b14',name:'נייג׳ל הייז־דייוויס',pos:3,price:2.9,rating:90,tag:'יעד',team:'פנאתינייקוס'},
+ {id:'b15',name:'אושיי בריסט',pos:3,price:1.5,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b16',name:'בונזי קולסון',pos:3,price:1.5,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b17',name:'גור לביא',pos:3,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b18',name:'וויל ריימן',pos:3,price:0.4,rating:72,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b19',name:'דז׳נן מוסא',pos:3,price:2.2,rating:87,tag:'יעד',team:'דובאי'},
+ {id:'b20',name:'אלק פיטרס',pos:3,price:1.6,rating:84,tag:'מסיים חוזה',team:'אולימפיאקוס'},
  // 4
- {name:'צ׳ימה מונקה',pos:4,price:2.4,rating:88,tag:'יעד',team:'הכוכב האדום'},
- {name:'ג׳יילן הורד',pos:4,price:1.8,rating:85,tag:'במכבי',team:'מכבי ת״א'},
- {name:'רומן סורקין',pos:4,price:1.1,rating:83,tag:'במכבי',team:'מכבי ת״א'},
- {name:'טי.ג׳יי ליף',pos:4,price:1.1,rating:80,tag:'במכבי',team:'מכבי ת״א'},
- {name:'סשה וזנקוב',pos:4,price:3.0,rating:91,tag:'יעד',team:'אולימפיאקוס'},
- {name:'אלייז׳ה בראיינט',pos:4,price:1.9,rating:85,tag:'מסיים חוזה',team:'הפועל ת״א'},
+ {id:'b21',name:'צ׳ימה מונקה',pos:4,price:2.4,rating:88,tag:'יעד',team:'הכוכב האדום'},
+ {id:'b22',name:'ג׳יילן הורד',pos:4,price:1.8,rating:85,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b23',name:'רומן סורקין',pos:4,price:1.1,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b24',name:'טי.ג׳יי ליף',pos:4,price:1.1,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b25',name:'סשה וזנקוב',pos:4,price:3.0,rating:91,tag:'יעד',team:'אולימפיאקוס'},
+ {id:'b26',name:'אלייז׳ה בראיינט',pos:4,price:1.9,rating:85,tag:'מסיים חוזה',team:'הפועל ת״א'},
  // 5
- {name:'מוזס רייט',pos:5,price:1.8,rating:84,tag:'מסיים חוזה',team:'ז׳לגיריס'},
- {name:'טייריק ג׳ונס',pos:5,price:1.9,rating:85,tag:'יעד',team:'פרטיזן'},
- {name:'מתיאס לסור',pos:5,price:2.5,rating:88,tag:'יעד',team:'פנאתינייקוס'},
- {name:'דניאל תייס',pos:5,price:2.2,rating:82,tag:'במכבי',team:'מכבי ת״א'},
- {name:'ארמנדו בייקוט',pos:5,price:0.5,rating:76,tag:'במכבי',team:'מכבי ת״א'},
- {name:'שיין האנטר',pos:5,price:0.4,rating:73,tag:'במכבי',team:'מכבי ת״א'},
- {name:'ג׳וש ניבו',pos:5,price:1.7,rating:84,tag:'מסיים חוזה',team:'מילאנו'}
+ {id:'b27',name:'מוזס רייט',pos:5,price:1.8,rating:84,tag:'מסיים חוזה',team:'ז׳לגיריס'},
+ {id:'b28',name:'טייריק ג׳ונס',pos:5,price:1.9,rating:85,tag:'יעד',team:'פרטיזן'},
+ {id:'b29',name:'מתיאס לסור',pos:5,price:2.5,rating:88,tag:'יעד',team:'פנאתינייקוס'},
+ {id:'b30',name:'דניאל תייס',pos:5,price:2.2,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b31',name:'ארמנדו בייקוט',pos:5,price:0.5,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b32',name:'שיין האנטר',pos:5,price:0.4,rating:73,tag:'במכבי',team:'מכבי ת״א'},
+ {id:'b33',name:'ג׳וש ניבו',pos:5,price:1.7,rating:84,tag:'מסיים חוזה',team:'מילאנו'},
+ // עוד אפשרויות
+ {id:'b100',name:'כריס ג׳ונס',pos:1,price:1.5,rating:83,tag:'יעד',team:'ולנסיה'},
+ {id:'b101',name:'מאודו לו',pos:1,price:1.4,rating:82,tag:'יעד',team:'פריז'},
+ {id:'b102',name:'דריוס תומפסון',pos:1,price:1.6,rating:84,tag:'יעד',team:'ולנסיה'},
+ {id:'b103',name:'יפתח זיו',pos:1,price:0.5,rating:75,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b104',name:'נועם יעקב',pos:1,price:0.4,rating:74,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b105',name:'רועי הובר',pos:1,price:0.4,rating:73,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b110',name:'סקוטי ווילבקין',pos:2,price:1.6,rating:83,tag:'יעד',team:'אירופה'},
+ {id:'b111',name:'ג׳ורדן לויד',pos:2,price:1.7,rating:84,tag:'יעד',team:'אירופה'},
+ {id:'b112',name:'קרסן אדוארדס',pos:2,price:1.8,rating:85,tag:'יעד',team:'אירופה'},
+ {id:'b113',name:'סטרלינג בראון',pos:2,price:1.3,rating:81,tag:'יעד',team:'אירופה'},
+ {id:'b114',name:'אייזאה כנען',pos:2,price:1.2,rating:80,tag:'יעד',team:'אירופה'},
+ {id:'b115',name:'בר טימור',pos:2,price:0.5,rating:75,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b120',name:'מריו הזוניה',pos:3,price:2.6,rating:88,tag:'יעד',team:'ריאל מדריד'},
+ {id:'b121',name:'רוקאס גדראיטיס',pos:3,price:1.4,rating:82,tag:'יעד',team:'אירופה'},
+ {id:'b122',name:'דישון פייר',pos:3,price:1.3,rating:81,tag:'יעד',team:'אירופה'},
+ {id:'b123',name:'אלפא דיאלו',pos:3,price:1.6,rating:83,tag:'יעד',team:'מונאקו'},
+ {id:'b124',name:'יובל זוסמן',pos:3,price:0.8,rating:78,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b125',name:'רפי מנקו',pos:3,price:0.4,rating:73,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b130',name:'טוקו שנגליה',pos:4,price:2.0,rating:86,tag:'יעד',team:'אירופה'},
+ {id:'b131',name:'זאק לידיי',pos:4,price:1.7,rating:84,tag:'יעד',team:'מילאנו'},
+ {id:'b132',name:'אייזאה מייק',pos:4,price:1.2,rating:80,tag:'יעד',team:'אירופה'},
+ {id:'b133',name:'דריק אלסטון',pos:4,price:1.1,rating:80,tag:'יעד',team:'אירופה'},
+ {id:'b134',name:'ג׳ייק כהן',pos:4,price:0.5,rating:74,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b140',name:'וינסנט פוארייה',pos:5,price:1.9,rating:84,tag:'יעד',team:'אנדולו אפס'},
+ {id:'b141',name:'דונאטס מוטיונאס',pos:5,price:1.5,rating:82,tag:'יעד',team:'אירופה'},
+ {id:'b142',name:'מוסטפה פאל',pos:5,price:1.4,rating:81,tag:'יעד',team:'אולימפיאקוס'},
+ {id:'b143',name:'איתי שגב',pos:5,price:0.5,rating:75,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b144',name:'גבי צ׳אצ׳אשווילי',pos:5,price:0.4,rating:73,tag:'יעד ישראלי',team:'ישראל'},
+ {id:'b145',name:'עידן זלמנסון',pos:5,price:0.4,rating:72,tag:'יעד ישראלי',team:'ישראל'}
 ];
-PLAYERS.forEach((pl,i)=>pl.id='b'+i);
+PLAYERS.forEach((pl,i)=>{if(!pl.id)pl.id='b'+i});
 try{JSON.parse(localStorage.getItem('mn-squad-custom')||'[]').forEach(pl=>{if(pl&&pl.id&&pl.name)PLAYERS.push(pl)})}catch(e){}
 const byId=id=>PLAYERS.find(pl=>pl.id===id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const picks={}; // slotId -> player id
+const selected=new Set();
+let priceOverrides={};
+try{
+  const v2=JSON.parse(localStorage.getItem('mn-squad-v2')||'null');
+  if(v2){(v2.selected||[]).forEach(id=>{if(byId(id))selected.add(id)});priceOverrides=v2.prices||{}}
+  else{const saved=JSON.parse(localStorage.getItem('mn-squad')||'{}');
+    Object.values(saved).forEach(v=>{const id=/^\d+$/.test(String(v))?'b'+v:String(v);if(byId(id))selected.add(id)})}
+}catch(e){}
+const effPrice=pl=>(priceOverrides[pl.id]!==undefined?priceOverrides[pl.id]:pl.price);
 const wrap=document.getElementById('positions');
+let searchTerm='';
 function buildPositions(){
 wrap.innerHTML='';
 POS.forEach(p=>{
+  const list=PLAYERS.filter(pl=>pl.pos===p.n&&(!searchTerm||pl.name.includes(searchTerm)))
+    .sort((a,b)=>b.rating-a.rating);
+  if(searchTerm&&!list.length)return;
   const sec=document.createElement('section');
   sec.className='bg-[#07111e] border border-gray-800 rounded-2xl p-4 shadow-xl';
-  sec.innerHTML='<h2 class="text-lg font-black text-white border-r-4 border-macYellow pr-3 mb-3">'+p.n+'. '+p.t+'</h2>';
-  for(let i=0;i<p.slots;i++){
-    const id=p.n+'-'+i;
-    const div=document.createElement('div');div.className='slot mb-2';div.id='slot-'+id;
-    const opts=PLAYERS.filter(pl=>pl.pos===p.n)
-      .sort((a,b)=>b.rating-a.rating)
-      .map(pl=>'<option value="'+pl.id+'">'+pl.name+' · $'+pl.price.toFixed(1)+'M · '+pl.rating+' · '+pl.tag+'</option>').join('');
-    div.innerHTML='<label class="text-xs font-black text-macYellow">'+(i===0?'חמישייה':'ספסל '+(i))+'</label>'+
-      '<select data-slot="'+id+'"><option value="">בחרו שחקן</option>'+opts+'</select>'+
-      '<div class="text-xs text-gray-400 font-semibold mt-1" id="info-'+id+'"></div>';
-    sec.appendChild(div);
-  }
+  sec.innerHTML='<div class="flex items-center justify-between mb-3"><h2 class="text-lg font-black text-white border-r-4 border-macYellow pr-3">'+p.n+'. '+p.t+'</h2>'+
+    '<span class="text-sm font-black text-macYellow" data-pos-count="'+p.n+'"></span></div>';
+  const grid=document.createElement('div');grid.className='grid sm:grid-cols-2 lg:grid-cols-3 gap-2';
+  list.forEach(pl=>{
+    const card=document.createElement('div');
+    card.className='pcard'+(selected.has(pl.id)?' on':'');
+    card.dataset.player=pl.id;
+    card.innerHTML='<div class="flex items-start justify-between gap-2"><span class="font-black text-white">'+esc(pl.name)+'</span>'+
+      '<span class="text-macYellow font-black shrink-0" data-check>'+(selected.has(pl.id)?'✓ נבחר':'')+'</span></div>'+
+      '<div class="text-xs text-gray-400 font-semibold mt-0.5">'+esc(pl.team)+' · '+esc(pl.tag)+' · דירוג '+pl.rating+'</div>'+
+      '<div class="flex items-center gap-2 mt-2"><label class="text-xs font-black text-gray-300 shrink-0">המחיר שלי $M</label>'+
+      '<input type="number" min="0" max="30" step="0.1" value="'+effPrice(pl).toFixed(1)+'" data-price="'+pl.id+'" class="w-24"></div>'+
+      '<div class="text-[11px] text-gray-500 font-semibold mt-1">הערכת שוק: $'+pl.price.toFixed(1)+'M (הצעה בלבד)</div>';
+    card.addEventListener('click',e=>{
+      if(e.target.tagName==='INPUT')return;
+      if(selected.has(pl.id))selected.delete(pl.id);else selected.add(pl.id);
+      card.classList.toggle('on',selected.has(pl.id));
+      card.querySelector('[data-check]').textContent=selected.has(pl.id)?'✓ נבחר':'';
+      update();
+    });
+    const inp=card.querySelector('input[data-price]');
+    inp.addEventListener('click',e=>e.stopPropagation());
+    inp.addEventListener('input',()=>{
+      const v=parseFloat(inp.value);
+      if(v>=0)priceOverrides[pl.id]=Math.round(v*10)/10;else delete priceOverrides[pl.id];
+      update();
+    });
+    inp.addEventListener('change',()=>{inp.value=effPrice(pl).toFixed(1);update()});
+    grid.appendChild(card);
+  });
+  sec.appendChild(grid);
   wrap.appendChild(sec);
 });
-document.querySelectorAll('select[data-slot]').forEach(sel=>{
-  if(picks[sel.dataset.slot])sel.value=picks[sel.dataset.slot];
-  sel.addEventListener('change',()=>{picks[sel.dataset.slot]=sel.value;update()});
-});
 }
-function chosen(){return Object.values(picks).filter(v=>v&&byId(v)).map(byId)}
+function chosen(){return [...selected].map(byId).filter(Boolean)}
 function update(){
   const idxs=chosen();
-  const total=idxs.reduce((s,pl)=>s+pl.price,0);
+  const total=idxs.reduce((s,pl)=>s+effPrice(pl),0);
   document.getElementById('budgetBox').textContent='$'+BUDGET.toFixed(1)+'M';
   const left=BUDGET-total;
   document.getElementById('leftBox').textContent='$'+left.toFixed(1)+'M';
   document.getElementById('leftBox').className='text-xl font-black '+(left<0?'text-macYellow':'text-white');
   document.getElementById('ratingBox').textContent=idxs.length?Math.round(idxs.reduce((s,pl)=>s+pl.rating,0)/idxs.length):'-';
-  const pct=Math.min(100,total/BUDGET*100);
+  const pct=BUDGET>0?Math.min(100,total/BUDGET*100):100;
   document.getElementById('budgetFill').style.width=pct+'%';
   document.getElementById('budgetBar').className='bar max-w-xl mx-auto mt-4'+(left<0?' over':'');
-  const full=idxs.length===12, ok=full&&left>=0;
+  const enough=idxs.length>=10&&idxs.length<=15, ok=enough&&left>=0;
   document.getElementById('shareBtn').disabled=!ok;
-  document.getElementById('budgetMsg').textContent=left<0?('חרגתם ב־$'+Math.abs(left).toFixed(1)+'M, החליפו שחקן יקר'):(full?'הסגל מלא ובתקציב, אפשר ליצור תמונה':'נבחרו '+idxs.length+' מתוך 12 · הוצאתם $'+total.toFixed(1)+'M');
-  document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'מלאו 12 שחקנים בתוך התקציב כדי ליצור תמונה.';
-  // disable duplicates in other selects
-  document.querySelectorAll('select[data-slot]').forEach(sel=>{
-    const mine=sel.value;
-    sel.querySelectorAll('option').forEach(o=>{o.disabled=!!o.value&&o.value!==mine&&idxs.some(pl=>pl.id===o.value)});
-    const id=sel.dataset.slot, info=document.getElementById('info-'+id), box=document.getElementById('slot-'+id);
-    if(mine!==''){const pl=byId(mine);info.textContent=pl.team+' · '+pl.tag+' · דירוג '+pl.rating;box.classList.add('filled')}
-    else{info.textContent='';box.classList.remove('filled')}
+  document.getElementById('budgetMsg').textContent=left<0?('חרגתם ב־$'+Math.abs(left).toFixed(1)+'M, הורידו מחיר או החליפו שחקן'):
+    (ok?'הסגל מוכן ובתקציב, אפשר ליצור תמונה':
+    'נבחרו '+idxs.length+' שחקנים (מומלץ 10 עד 15) · הוצאתם $'+total.toFixed(1)+'M');
+  document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'בחרו 10 עד 15 שחקנים בתוך התקציב כדי ליצור תמונה.';
+  POS.forEach(p=>{
+    const el=document.querySelector('[data-pos-count="'+p.n+'"]');
+    if(el){const c=idxs.filter(pl=>pl.pos===p.n).length;el.textContent=c?('נבחרו '+c):''}
   });
-  try{localStorage.setItem('mn-squad',JSON.stringify(picks));localStorage.setItem('mn-squad-budget',String(BUDGET))}catch(e){}
+  try{localStorage.setItem('mn-squad-v2',JSON.stringify({selected:[...selected],prices:priceOverrides}));
+      localStorage.setItem('mn-squad-budget',String(BUDGET))}catch(e){}
 }
-try{const saved=JSON.parse(localStorage.getItem('mn-squad')||'{}');
-  Object.entries(saved).forEach(([k,v])=>{if(v!==''&&v!==undefined&&v!==null)picks[k]=/^\d+$/.test(String(v))?'b'+v:String(v)});
-}catch(e){}
 buildPositions();
-document.getElementById('clearBtn').onclick=()=>{Object.keys(picks).forEach(k=>delete picks[k]);
-  document.querySelectorAll('select[data-slot]').forEach(s=>s.value='');update()};
+document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim();buildPositions();update()});
+document.getElementById('resetPricesBtn').onclick=()=>{priceOverrides={};buildPositions();update()};
+document.getElementById('clearBtn').onclick=()=>{selected.clear();buildPositions();update()};
 document.getElementById('randomBtn').onclick=()=>{
-  for(let attempt=0;attempt<300;attempt++){
-    const used=new Set(), cand={};let total=0;
-    document.querySelectorAll('select[data-slot]').forEach(sel=>{
-      const pos=Number(sel.dataset.slot.split('-')[0]);
-      const pool=PLAYERS.filter(pl=>pl.pos===pos&&!used.has(pl.id));
-      const pick=pool[Math.floor(Math.random()*pool.length)];
-      used.add(pick.id);cand[sel.dataset.slot]=pick.id;total+=pick.price;
+  for(let attempt=0;attempt<500;attempt++){
+    const cand=new Set();let total=0;
+    // 12 שחקנים, לפחות אחד בכל עמדה, השאר חופשי
+    const counts=[1,1,1,1,1];
+    for(let i=0;i<7;i++)counts[Math.floor(Math.random()*5)]++;
+    let failed=false;
+    POS.forEach((p,pi)=>{
+      const pool=PLAYERS.filter(pl=>pl.pos===p.n).sort(()=>Math.random()-0.5);
+      for(let i=0;i<counts[pi];i++){
+        if(!pool[i]){failed=true;return}
+        cand.add(pool[i].id);total+=effPrice(pool[i]);
+      }
     });
-    if(total<=BUDGET){Object.keys(picks).forEach(k=>delete picks[k]);Object.assign(picks,cand);
-      document.querySelectorAll('select[data-slot]').forEach(s=>s.value=picks[s.dataset.slot]);update();return}
+    if(!failed&&total<=BUDGET){selected.clear();cand.forEach(id=>selected.add(id));buildPositions();update();return}
   }
+  document.getElementById('budgetMsg').textContent='לא נמצא סגל אקראי בתקציב הזה, הגדילו תקציב או הורידו מחירים';
 };
 function drawImage(){
-  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
-  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0b1f3a');g.addColorStop(1,'#07111e');
-  x.fillStyle=g;x.fillRect(0,0,1080,1350);
-  x.fillStyle='#FFD700';x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
+  const idxs=chosen(), total=idxs.reduce((s,pl)=>s+effPrice(pl),0);
+  const rating=Math.round(idxs.reduce((s,pl)=>s+pl.rating,0)/idxs.length);
+  const groups=POS.map(p=>({p,players:idxs.filter(pl=>pl.pos===p.n).sort((a,b)=>b.rating-a.rating)})).filter(g=>g.players.length);
+  const height=330+groups.reduce((s,g)=>s+66+g.players.length*52,0)+90;
+  const c=document.createElement('canvas');c.width=1080;c.height=height;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,height);g.addColorStop(0,'#0b1f3a');g.addColorStop(1,'#07111e');
+  x.fillStyle=g;x.fillRect(0,0,1080,height);
+  x.fillStyle='#FFD700';x.fillRect(0,0,1080,14);x.fillRect(0,height-14,1080,14);
   x.textAlign='center';x.direction='rtl';
   x.fillStyle='#FFD700';x.font='900 44px Heebo, Arial';x.fillText('מכבי ניוז',540,90);
   x.fillStyle='#ffffff';x.font='900 84px Heebo, Arial';x.fillText('הסגל שלי למכבי',540,185);
-  const idxs=chosen(), total=idxs.reduce((s,pl)=>s+pl.price,0);
-  const rating=Math.round(idxs.reduce((s,pl)=>s+pl.rating,0)/idxs.length);
   x.fillStyle='#FFD700';x.font='700 40px Heebo, Arial';
   x.fillText('תקציב $'+total.toFixed(1)+'M מתוך $'+BUDGET+'M · דירוג '+rating,540,245);
   let y=330;
-  POS.forEach(p=>{
+  groups.forEach(({p,players})=>{
     x.textAlign='right';x.fillStyle='#FFD700';x.font='900 42px Heebo, Arial';
     x.fillText(p.n+'. '+p.t,980,y);y+=18;
-    for(let i=0;i<p.slots;i++){
-      const pl=byId(picks[p.n+'-'+i]);y+=52;
+    players.forEach(pl=>{
+      y+=52;
       x.fillStyle='rgba(0,45,98,.85)';x.beginPath();x.roundRect(90,y-42,900,58,14);x.fill();
       x.fillStyle='#ffffff';x.font='700 38px Heebo, Arial';x.textAlign='right';
       x.fillText(pl.name,950,y);
       x.textAlign='left';x.fillStyle='#FFD700';x.font='700 34px Heebo, Arial';
-      x.fillText('$'+pl.price.toFixed(1)+'M · '+pl.rating,130,y);
-    }
+      x.fillText('$'+effPrice(pl).toFixed(1)+'M · '+pl.rating,130,y);
+    });
     y+=48;
   });
   x.textAlign='center';x.fillStyle='#9ca3af';x.font='700 34px Heebo, Arial';
-  x.fillText('בנו גם אתם את הסגל שלכם במכבי ניוז',540,1295);
+  x.fillText('בנו גם אתם את הסגל שלכם במכבי ניוז',540,height-55);
   return c;
 }
 document.getElementById('shareBtn').onclick=async()=>{
@@ -296,7 +367,7 @@ function renderCustom(){
     chip.title='לחצו כדי למחוק';
     chip.onclick=()=>{
       const i=PLAYERS.indexOf(pl);if(i>=0)PLAYERS.splice(i,1);
-      Object.keys(picks).forEach(k=>{if(picks[k]===pl.id)delete picks[k]});
+      selected.delete(pl.id);delete priceOverrides[pl.id];
       saveCustom();buildPositions();renderCustom();update();
     };
     box.appendChild(chip);
