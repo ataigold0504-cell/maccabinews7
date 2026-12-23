@@ -1990,11 +1990,17 @@
             const msgs = JSON.parse(localStorage.getItem('mac_chat_msgs') || '[{"id":1,"name":"מערכת מכבי ניוז","text":"ברוכים הבאים לערוץ העדכונים החי של כתבי מכבי ניוז!","time":"היום"}]');
             msgs.push(newMsg);
             safeLocalSet('mac_chat_msgs', JSON.stringify(msgs));
-            if (window.db && window.FB_SDK) {
-                try {
-                    const { collection, addDoc } = window.FB_SDK;
-                    await addDoc(collection(window.db, "chatMessages"), newMsg);
-                } catch (err) {}
+            if (!window.db || !window.FB_SDK) {
+                showToast('החיבור לענן עוד לא מוכן, נסה שוב בעוד רגע', '⚠️');
+                return false;
+            }
+            try {
+                const { collection, addDoc } = window.FB_SDK;
+                await addDoc(collection(window.db, "chatMessages"), newMsg);
+            } catch (err) {
+                console.error('chat send failed', err);
+                showToast('ההודעה לא נשלחה, נסה שוב', '❌');
+                return false;
             }
             if (textInput) textInput.value = '';
             if (urlInput) urlInput.value = '';
@@ -2009,6 +2015,7 @@
         async function loadChatMessages() {
             const area = document.getElementById('chatMessagesArea');
             if (!area) return;
+            let msgs = null;
             if (window.db && window.FB_SDK) {
                 try {
                     const { collection, getDocs } = window.FB_SDK;
@@ -2017,11 +2024,12 @@
                     snap.forEach(d => cloudMsgs.push({ firebaseId: d.id, ...d.data() }));
                     if (cloudMsgs.length > 0) {
                         cloudMsgs.sort((a, b) => (a.createdAt || a.id || 0) - (b.createdAt || b.id || 0));
-                        safeLocalSet('mac_chat_msgs', JSON.stringify(cloudMsgs));
+                        msgs = cloudMsgs;
+                        safeLocalSet('mac_chat_msgs', JSON.stringify(cloudMsgs.slice(-60)));
                     }
-                } catch (err) {}
+                } catch (err) { console.error('chat load failed', err); }
             }
-            const msgs = JSON.parse(localStorage.getItem('mac_chat_msgs') || '[{"id":1,"name":"מערכת מכבי ניוז","text":"ברוכים הבאים לערוץ העדכונים החי של כתבי מכבי ניוז!","time":"היום"}]');
+            if (!msgs) msgs = JSON.parse(localStorage.getItem('mac_chat_msgs') || '[{"id":1,"name":"מערכת מכבי ניוז","text":"ברוכים הבאים לערוץ העדכונים החי של כתבי מכבי ניוז!","time":"היום"}]');
             area.innerHTML = msgs.map(m => `
                 <div class="bg-[#0f223d] p-3 rounded-xl border border-macYellow/30">
                     <div class="flex justify-between items-center mb-1">
@@ -2033,6 +2041,7 @@
                 </div>
             `).join('');
             area.scrollTop = area.scrollHeight;
+            setTimeout(() => { area.scrollTop = area.scrollHeight; }, 400);
         }
 
         function loadArticles() {
