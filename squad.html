@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסגל של מכבי - מכבי ניוז</title>
+<meta name="description" content="בנו את סגל מכבי תל אביב בכדורסל לעונה הבאה לפי תקציב, ושתפו תמונה של הסגל שלכם.">
+<meta name="theme-color" content="#0b192c">
+<link rel="icon" type="image/png" href="https://i.postimg.cc/j28pCqPk/20261116-201858-0000.png">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{macBlue:'#002D62',macYellow:'#FFD700',macDark:'#0b192c'}}}}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap');
+html,body{font-family:'Heebo',sans-serif;background:#0b192c;color:#E0E0E0;overflow-x:hidden}
+::-webkit-scrollbar{width:8px}::-webkit-scrollbar-track{background:#07111e}::-webkit-scrollbar-thumb{background:#FFD700;border-radius:4px}
+select{background:#0f223d;color:#fff;border:1px solid #374151;border-radius:12px;padding:10px;width:100%;font-weight:700}
+select:focus{outline:2px solid #FFD700}
+.slot{background:#07111e;border:1px solid #1f2937;border-radius:16px;padding:12px}
+.slot.filled{border-color:rgba(255,215,0,.55)}
+.bar{height:14px;background:#0f223d;border-radius:999px;overflow:hidden;border:1px solid #374151}
+.bar>div{height:100%;background:linear-gradient(90deg,#002D62,#FFD700);transition:width .3s}
+.bar.over>div{background:#FFD700}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="bg-[#0a192f] border-b border-gray-800 sticky top-0 z-40 shadow-lg">
+  <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="./" class="flex items-center gap-3">
+      <img src="https://i.postimg.cc/75hhQFHg/Screenshot-20261107-150607-Instagram.png" onerror="this.onerror=null;this.src='https://placehold.co/120x120/002D62/FFD700?text=MN';" alt="מכבי ניוז" class="w-12 h-12 rounded-full shadow-md object-cover">
+      <span><span class="block text-xl font-black text-white">מכבי ניוז</span><span class="block text-xs text-macYellow font-semibold">הבית של אוהדי מכבי</span></span>
+    </a>
+    <a href="./" class="bg-[#0f223d] border border-gray-600 hover:border-macYellow text-white px-3 py-2 rounded-xl text-sm font-bold">חזרה לאתר</a>
+  </div>
+</header>
+
+<main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
+  <section class="bg-gradient-to-br from-[#07111e] via-[#0b1f3a] to-[#07111e] border-2 border-macYellow/50 rounded-2xl p-6 shadow-2xl mb-6 text-center">
+    <h1 class="text-3xl md:text-4xl font-black text-white">הסגל של מכבי</h1>
+    <p class="text-gray-300 mt-2 font-semibold">בנו את הסגל לעונה הבאה: 12 שחקנים, תקציב אחד. שחקנים שמסיימים חוזה, בבייאאוט או יעדים ריאליים.</p>
+    <p class="text-xs text-gray-400 mt-2">המחירים והדירוגים משוערים, בשביל המשחק בלבד.</p>
+    <div class="grid grid-cols-3 gap-3 mt-5 max-w-xl mx-auto">
+      <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">תקציב</div><div class="text-xl font-black text-macYellow">$18.5M</div></div>
+      <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">נשאר</div><div id="leftBox" class="text-xl font-black text-white">$18.5M</div></div>
+      <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">דירוג סגל</div><div id="ratingBox" class="text-xl font-black text-white">-</div></div>
+    </div>
+    <div class="bar max-w-xl mx-auto mt-4" id="budgetBar"><div id="budgetFill" style="width:0%"></div></div>
+    <div id="budgetMsg" class="text-sm font-bold text-gray-300 mt-2">בחרו שחקנים בכל העמדות</div>
+  </section>
+
+  <div id="positions" class="grid md:grid-cols-2 gap-4"></div>
+
+  <section class="bg-[#07111e] border border-gray-800 rounded-2xl p-6 shadow-xl mt-6 text-center">
+    <div class="flex flex-wrap justify-center gap-3">
+      <button id="shareBtn" class="bg-macYellow text-black font-black px-6 py-3 rounded-xl shadow hover:brightness-110 disabled:opacity-40" disabled>צרו תמונה לשיתוף</button>
+      <button id="randomBtn" class="bg-macBlue text-white font-black px-6 py-3 rounded-xl shadow border border-macYellow/50">סגל אקראי בתקציב</button>
+      <button id="clearBtn" class="bg-[#0f223d] text-white font-black px-6 py-3 rounded-xl shadow border border-gray-600">נקו הכול</button>
+    </div>
+    <p id="shareMsg" class="text-sm text-gray-400 mt-3 font-semibold">מלאו 12 שחקנים בתוך התקציב כדי ליצור תמונה.</p>
+    <img id="preview" alt="הסגל שלי" class="hidden mx-auto mt-4 rounded-2xl border-2 border-macYellow/50 max-w-full w-[420px] shadow-2xl">
+    <div class="mt-4"><a id="downloadLink" class="hidden bg-macBlue text-white font-black px-6 py-3 rounded-xl border border-macYellow/50 inline-block" download="maccabi-squad.png">הורידו את התמונה</a></div>
+  </section>
+</main>
+
+<footer class="border-t border-gray-800 bg-[#0a192f] py-5 text-center text-sm text-gray-400 font-semibold">מכבי ניוז - הבית של אוהדי מכבי</footer>
+
+<script>
+const BUDGET=18.5;
+const POS=[{n:1,t:'רכז',slots:3},{n:2,t:'קלע',slots:2},{n:3,t:'סמול פורוורד',slots:3},{n:4,t:'פאוור פורוורד',slots:2},{n:5,t:'סנטר',slots:2}];
+// price = estimated salary + buyout in $M, rating = game rating
+const PLAYERS=[
+ // 1
+ {name:'קארליק ג׳ונס',pos:1,price:2.6,rating:90,tag:'יעד',team:'פרטיזן'},
+ {name:'ים מדר',pos:1,price:2.0,rating:86,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'תמיר בלאט',pos:1,price:1.6,rating:84,tag:'בייאאוט',team:'הפועל ת״א'},
+ {name:'ג׳ימי קלארק',pos:1,price:1.0,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'ג׳ון דיברתולומיאו',pos:1,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'עמית עבו',pos:1,price:0.2,rating:70,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'סילבן פרנסיסקו',pos:1,price:1.8,rating:85,tag:'מסיים חוזה',team:'ז׳לגיריס'},
+ // 2
+ {name:'ווייד בולדווין',pos:2,price:2.8,rating:90,tag:'יעד',team:'פנרבחצ׳ה'},
+ {name:'קווין פאנטר',pos:2,price:2.7,rating:89,tag:'יעד',team:'ברצלונה'},
+ {name:'איפה לונדברג',pos:2,price:1.8,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'קמאר בולדווין',pos:2,price:1.0,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'קיטון וואלס',pos:2,price:1.2,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'מרקוס הווארד',pos:2,price:1.7,rating:84,tag:'מסיים חוזה',team:'בסקוניה'},
+ {name:'טיילר דורסי',pos:2,price:1.4,rating:82,tag:'מסיים חוזה',team:'אולימפיאקוס'},
+ // 3
+ {name:'נייג׳ל הייז־דייוויס',pos:3,price:2.9,rating:90,tag:'יעד',team:'פנאתינייקוס'},
+ {name:'אושיי בריסט',pos:3,price:1.5,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'בונזי קולסון',pos:3,price:1.5,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'גור לביא',pos:3,price:0.6,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'וויל ריימן',pos:3,price:0.4,rating:72,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'דז׳נן מוסא',pos:3,price:2.2,rating:87,tag:'יעד',team:'דובאי'},
+ {name:'אלק פיטרס',pos:3,price:1.6,rating:84,tag:'מסיים חוזה',team:'אולימפיאקוס'},
+ // 4
+ {name:'צ׳ימה מונקה',pos:4,price:2.4,rating:88,tag:'יעד',team:'הכוכב האדום'},
+ {name:'ג׳יילן הורד',pos:4,price:1.8,rating:85,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'רומן סורקין',pos:4,price:1.1,rating:83,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'טי.ג׳יי ליף',pos:4,price:1.1,rating:80,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'סשה וזנקוב',pos:4,price:3.0,rating:91,tag:'יעד',team:'אולימפיאקוס'},
+ {name:'אלייז׳ה בראיינט',pos:4,price:1.9,rating:85,tag:'מסיים חוזה',team:'הפועל ת״א'},
+ // 5
+ {name:'מוזס רייט',pos:5,price:1.8,rating:84,tag:'מסיים חוזה',team:'ז׳לגיריס'},
+ {name:'טייריק ג׳ונס',pos:5,price:1.9,rating:85,tag:'יעד',team:'פרטיזן'},
+ {name:'מתיאס לסור',pos:5,price:2.5,rating:88,tag:'יעד',team:'פנאתינייקוס'},
+ {name:'דניאל תייס',pos:5,price:2.2,rating:82,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'ארמנדו בייקוט',pos:5,price:0.5,rating:76,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'שיין האנטר',pos:5,price:0.4,rating:73,tag:'במכבי',team:'מכבי ת״א'},
+ {name:'ג׳וש ניבו',pos:5,price:1.7,rating:84,tag:'מסיים חוזה',team:'מילאנו'}
+];
+const picks={}; // slotId -> player index
+const wrap=document.getElementById('positions');
+POS.forEach(p=>{
+  const sec=document.createElement('section');
+  sec.className='bg-[#07111e] border border-gray-800 rounded-2xl p-4 shadow-xl';
+  sec.innerHTML='<h2 class="text-lg font-black text-white border-r-4 border-macYellow pr-3 mb-3">'+p.n+'. '+p.t+'</h2>';
+  for(let i=0;i<p.slots;i++){
+    const id=p.n+'-'+i;
+    const div=document.createElement('div');div.className='slot mb-2';div.id='slot-'+id;
+    const opts=PLAYERS.map((pl,idx)=>({pl,idx})).filter(x=>x.pl.pos===p.n)
+      .sort((a,b)=>b.pl.rating-a.pl.rating)
+      .map(x=>'<option value="'+x.idx+'">'+x.pl.name+' · $'+x.pl.price.toFixed(1)+'M · '+x.pl.rating+' · '+x.pl.tag+'</option>').join('');
+    div.innerHTML='<label class="text-xs font-black text-macYellow">'+(i===0?'חמישייה':'ספסל '+(i))+'</label>'+
+      '<select data-slot="'+id+'"><option value="">בחרו שחקן</option>'+opts+'</select>'+
+      '<div class="text-xs text-gray-400 font-semibold mt-1" id="info-'+id+'"></div>';
+    sec.appendChild(div);
+  }
+  wrap.appendChild(sec);
+});
+function chosen(){return Object.values(picks).filter(v=>v!==undefined&&v!==null&&v!=='').map(Number)}
+function update(){
+  const idxs=chosen();
+  const total=idxs.reduce((s,i)=>s+PLAYERS[i].price,0);
+  const left=BUDGET-total;
+  document.getElementById('leftBox').textContent='$'+left.toFixed(1)+'M';
+  document.getElementById('leftBox').className='text-xl font-black '+(left<0?'text-macYellow':'text-white');
+  document.getElementById('ratingBox').textContent=idxs.length?Math.round(idxs.reduce((s,i)=>s+PLAYERS[i].rating,0)/idxs.length):'-';
+  const pct=Math.min(100,total/BUDGET*100);
+  document.getElementById('budgetFill').style.width=pct+'%';
+  document.getElementById('budgetBar').className='bar max-w-xl mx-auto mt-4'+(left<0?' over':'');
+  const full=idxs.length===12, ok=full&&left>=0;
+  document.getElementById('shareBtn').disabled=!ok;
+  document.getElementById('budgetMsg').textContent=left<0?('חרגתם ב־$'+Math.abs(left).toFixed(1)+'M, החליפו שחקן יקר'):(full?'הסגל מלא ובתקציב, אפשר ליצור תמונה':'נבחרו '+idxs.length+' מתוך 12 · הוצאתם $'+total.toFixed(1)+'M');
+  document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'מלאו 12 שחקנים בתוך התקציב כדי ליצור תמונה.';
+  // disable duplicates in other selects
+  document.querySelectorAll('select[data-slot]').forEach(sel=>{
+    const mine=sel.value;
+    sel.querySelectorAll('option').forEach(o=>{o.disabled=!!o.value&&o.value!==mine&&idxs.includes(Number(o.value))});
+    const id=sel.dataset.slot, info=document.getElementById('info-'+id), box=document.getElementById('slot-'+id);
+    if(mine!==''){const pl=PLAYERS[Number(mine)];info.textContent=pl.team+' · '+pl.tag+' · דירוג '+pl.rating;box.classList.add('filled')}
+    else{info.textContent='';box.classList.remove('filled')}
+  });
+  try{localStorage.setItem('mn-squad',JSON.stringify(picks))}catch(e){}
+}
+document.querySelectorAll('select[data-slot]').forEach(sel=>sel.addEventListener('change',()=>{picks[sel.dataset.slot]=sel.value;update()}));
+try{const saved=JSON.parse(localStorage.getItem('mn-squad')||'{}');Object.assign(picks,saved);
+  document.querySelectorAll('select[data-slot]').forEach(sel=>{if(picks[sel.dataset.slot]!==undefined)sel.value=picks[sel.dataset.slot]});
+}catch(e){}
+document.getElementById('clearBtn').onclick=()=>{Object.keys(picks).forEach(k=>delete picks[k]);
+  document.querySelectorAll('select[data-slot]').forEach(s=>s.value='');update()};
+document.getElementById('randomBtn').onclick=()=>{
+  for(let attempt=0;attempt<300;attempt++){
+    const used=new Set(), cand={};let total=0;
+    document.querySelectorAll('select[data-slot]').forEach(sel=>{
+      const pos=Number(sel.dataset.slot.split('-')[0]);
+      const pool=PLAYERS.map((pl,idx)=>({pl,idx})).filter(x=>x.pl.pos===pos&&!used.has(x.idx));
+      const pick=pool[Math.floor(Math.random()*pool.length)];
+      used.add(pick.idx);cand[sel.dataset.slot]=String(pick.idx);total+=pick.pl.price;
+    });
+    if(total<=BUDGET){Object.keys(picks).forEach(k=>delete picks[k]);Object.assign(picks,cand);
+      document.querySelectorAll('select[data-slot]').forEach(s=>s.value=picks[s.dataset.slot]);update();return}
+  }
+};
+function drawImage(){
+  const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
+  const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,'#0b1f3a');g.addColorStop(1,'#07111e');
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle='#FFD700';x.fillRect(0,0,1080,14);x.fillRect(0,1336,1080,14);
+  x.textAlign='center';x.direction='rtl';
+  x.fillStyle='#FFD700';x.font='900 44px Heebo, Arial';x.fillText('מכבי ניוז',540,90);
+  x.fillStyle='#ffffff';x.font='900 84px Heebo, Arial';x.fillText('הסגל שלי למכבי',540,185);
+  const idxs=chosen(), total=idxs.reduce((s,i)=>s+PLAYERS[i].price,0);
+  const rating=Math.round(idxs.reduce((s,i)=>s+PLAYERS[i].rating,0)/idxs.length);
+  x.fillStyle='#FFD700';x.font='700 40px Heebo, Arial';
+  x.fillText('תקציב $'+total.toFixed(1)+'M מתוך $'+BUDGET+'M · דירוג '+rating,540,245);
+  let y=330;
+  POS.forEach(p=>{
+    x.textAlign='right';x.fillStyle='#FFD700';x.font='900 42px Heebo, Arial';
+    x.fillText(p.n+'. '+p.t,980,y);y+=18;
+    for(let i=0;i<p.slots;i++){
+      const pl=PLAYERS[Number(picks[p.n+'-'+i])];y+=52;
+      x.fillStyle='rgba(0,45,98,.85)';x.beginPath();x.roundRect(90,y-42,900,58,14);x.fill();
+      x.fillStyle='#ffffff';x.font='700 38px Heebo, Arial';x.textAlign='right';
+      x.fillText(pl.name,950,y);
+      x.textAlign='left';x.fillStyle='#FFD700';x.font='700 34px Heebo, Arial';
+      x.fillText('$'+pl.price.toFixed(1)+'M · '+pl.rating,130,y);
+    }
+    y+=48;
+  });
+  x.textAlign='center';x.fillStyle='#9ca3af';x.font='700 34px Heebo, Arial';
+  x.fillText('בנו גם אתם את הסגל שלכם במכבי ניוז',540,1295);
+  return c;
+}
+document.getElementById('shareBtn').onclick=async()=>{
+  const canvas=drawImage();
+  const url=canvas.toDataURL('image/png');
+  const img=document.getElementById('preview');img.src=url;img.classList.remove('hidden');
+  const dl=document.getElementById('downloadLink');dl.href=url;dl.classList.remove('hidden');
+  try{
+    const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
+    const file=new File([blob],'maccabi-squad.png',{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:'הסגל שלי למכבי',text:'בניתי את הסגל של מכבי לעונה הבאה במכבי ניוז'});
+      document.getElementById('shareMsg').textContent='התמונה שותפה.';
+      return;
+    }
+  }catch(e){ if(e&&e.name==='AbortError')return; }
+  document.getElementById('shareMsg').textContent='התמונה מוכנה למטה, הורידו ושתפו בקבוצה.';
+};
+update();
+</script>
+</body>
+</html>
