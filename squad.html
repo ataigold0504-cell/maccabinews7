@@ -44,7 +44,7 @@ input:focus{outline:2px solid #FFD700}
 <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1">
   <section class="bg-gradient-to-br from-[#07111e] via-[#0b1f3a] to-[#07111e] border-2 border-macYellow/50 rounded-2xl p-6 shadow-2xl mb-6 text-center">
     <h1 class="text-3xl md:text-4xl font-black text-white">הסגל של מכבי</h1>
-    <p class="text-gray-300 mt-2 font-semibold">בנו את הסגל לעונה הבאה: אתם קובעים את התקציב וכמה כל שחקן עולה. בחרו כמה שחקנים שתרצו בכל עמדה, מומלץ 10 עד 15 בסגל.</p>
+    <p class="text-gray-300 mt-2 font-semibold">בנו את הסגל לעונה הבאה: אתם קובעים את התקציב וכמה כל שחקן עולה. בחרו כמה שחקנים שתרצו בכל עמדה, מומלץ 15 עד 20 בסגל.</p>
     <p class="text-xs text-gray-400 mt-2">הערכת השוק היא הצעה בלבד ולא מחיר מדויק. אפשר לשנות את המחיר של כל שחקן ידנית.</p>
     <div class="grid grid-cols-3 gap-3 mt-5 max-w-xl mx-auto">
       <div class="bg-[#07111e] border border-gray-700 rounded-2xl p-3"><div class="text-xs text-gray-400 font-bold">תקציב</div><div id="budgetBox" class="text-xl font-black text-macYellow">$18.5M</div></div>
@@ -101,7 +101,7 @@ input:focus{outline:2px solid #FFD700}
       <button id="randomBtn" class="bg-macBlue text-white font-black px-6 py-3 rounded-xl shadow border border-macYellow/50">סגל אקראי בתקציב</button>
       <button id="clearBtn" class="bg-[#0f223d] text-white font-black px-6 py-3 rounded-xl shadow border border-gray-600">נקו הכול</button>
     </div>
-    <p id="shareMsg" class="text-sm text-gray-400 mt-3 font-semibold">בחרו 10 עד 15 שחקנים בתוך התקציב כדי ליצור תמונה.</p>
+    <p id="shareMsg" class="text-sm text-gray-400 mt-3 font-semibold">בחרו 15 עד 20 שחקנים בתוך התקציב כדי ליצור תמונה.</p>
     <img id="preview" alt="הסגל שלי" class="hidden mx-auto mt-4 rounded-2xl border-2 border-macYellow/50 max-w-full w-[420px] shadow-2xl">
     <div class="mt-4"><a id="downloadLink" class="hidden bg-macBlue text-white font-black px-6 py-3 rounded-xl border border-macYellow/50 inline-block" download="maccabi-squad.png">הורידו את התמונה</a></div>
   </section>
@@ -253,12 +253,12 @@ function update(){
   const pct=BUDGET>0?Math.min(100,total/BUDGET*100):100;
   document.getElementById('budgetFill').style.width=pct+'%';
   document.getElementById('budgetBar').className='bar max-w-xl mx-auto mt-4'+(left<0?' over':'');
-  const enough=idxs.length>=10&&idxs.length<=15, ok=enough&&left>=0;
+  const enough=idxs.length>=15&&idxs.length<=20, ok=enough&&left>=0;
   document.getElementById('shareBtn').disabled=!ok;
   document.getElementById('budgetMsg').textContent=left<0?('חרגתם ב־$'+Math.abs(left).toFixed(1)+'M, הורידו מחיר או החליפו שחקן'):
     (ok?'הסגל מוכן ובתקציב, אפשר ליצור תמונה':
-    'נבחרו '+idxs.length+' שחקנים (מומלץ 10 עד 15) · הוצאתם $'+total.toFixed(1)+'M');
-  document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'בחרו 10 עד 15 שחקנים בתוך התקציב כדי ליצור תמונה.';
+    'נבחרו '+idxs.length+' שחקנים (מומלץ 15 עד 20) · הוצאתם $'+total.toFixed(1)+'M');
+  document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'בחרו 15 עד 20 שחקנים בתוך התקציב כדי ליצור תמונה.';
   POS.forEach(p=>{
     const el=document.querySelector('[data-pos-count="'+p.n+'"]');
     if(el){const c=idxs.filter(pl=>pl.pos===p.n).length;el.textContent=c?('נבחרו '+c):''}
