@@ -67,6 +67,11 @@ input:focus{outline:2px solid #FFD700}
     </div>
     <p class="text-xs text-gray-400 font-semibold mb-3">זה הסגל הנוכחי של מכבי. לחצו "העיפו" על מי שלא רוצים. מומלץ 15 עד 20 שחקנים.</p>
     <div id="mySquad" class="space-y-4"></div>
+    <div class="mt-5 border-t border-gray-800 pt-4">
+      <h3 class="text-lg font-black text-white mb-1">שוחררו מהסגל שלי</h3>
+      <p class="text-xs text-gray-400 font-semibold mb-3">התחרטתם? לחצו "החזירו" והשחקן יחזור לסגל בלי לאפס אותו.</p>
+      <div id="releasedList" class="flex flex-wrap gap-2"></div>
+    </div>
   </section>
 
   <section class="bg-[#07111e] border border-gray-800 rounded-2xl p-4 shadow-xl mb-4">
@@ -193,10 +198,12 @@ try{JSON.parse(localStorage.getItem('mn-squad-custom')||'[]').forEach(pl=>{if(pl
 const byId=id=>PLAYERS.find(pl=>pl.id===id);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const currentIds=()=>PLAYERS.filter(pl=>pl.tag==='במכבי').map(pl=>pl.id);
-const selected=new Set();let priceOverrides={};
+const selected=new Set();const released=new Set();let priceOverrides={};
 try{
   const v3=JSON.parse(localStorage.getItem('mn-squad-v3')||'null');
-  if(v3){(v3.selected||[]).forEach(id=>{if(byId(id))selected.add(id)});priceOverrides=v3.prices||{}}
+  if(v3){(v3.selected||[]).forEach(id=>{if(byId(id))selected.add(id)});
+    (v3.released||[]).forEach(id=>{if(byId(id)&&!selected.has(id))released.add(id)});
+    priceOverrides=v3.prices||{}}
   else currentIds().forEach(id=>selected.add(id));
 }catch(e){currentIds().forEach(id=>selected.add(id))}
 const effPrice=pl=>(priceOverrides[pl.id]!==undefined?priceOverrides[pl.id]:pl.price);
@@ -232,8 +239,25 @@ function render(){
     });
     mine.appendChild(div);
   });
-  mine.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{selected.delete(b.dataset.remove);render();update()});
+  mine.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{
+    selected.delete(b.dataset.remove);released.add(b.dataset.remove);render();update()});
   bindPrices(mine);
+  const releasedBox=document.getElementById('releasedList');releasedBox.innerHTML='';
+  const releasedPlayers=[...released].map(byId).filter(pl=>pl&&!selected.has(pl.id));
+  if(!releasedPlayers.length){
+    releasedBox.innerHTML='<p class="text-sm text-gray-500 font-semibold">עדיין לא שחררתם שחקן מהסגל.</p>';
+  }else{
+    releasedPlayers.forEach(pl=>{
+      const item=document.createElement('div');
+      item.className='flex items-center gap-2 bg-[#0f223d] border border-gray-600 rounded-xl px-3 py-2';
+      item.innerHTML='<span class="font-black text-white">'+esc(pl.name)+'</span>'+
+        '<span class="text-xs text-gray-400 font-semibold">'+pl.pos+'. '+esc(POS[pl.pos-1].t)+'</span>'+
+        '<button class="bg-macYellow text-black font-black px-3 py-1.5 rounded-lg text-sm" data-restore="'+pl.id+'">החזירו ↩</button>';
+      releasedBox.appendChild(item);
+    });
+    releasedBox.querySelectorAll('[data-restore]').forEach(b=>b.onclick=()=>{
+      released.delete(b.dataset.restore);selected.add(b.dataset.restore);render();update()});
+  }
   const pool=document.getElementById('pool');pool.innerHTML='';
   POS.forEach(p=>{
     const list=PLAYERS.filter(pl=>pl.pos===p.n&&!selected.has(pl.id)&&(!searchTerm||pl.name.includes(searchTerm)))
@@ -252,7 +276,7 @@ function render(){
     });
     div.appendChild(grid);pool.appendChild(div);
   });
-  pool.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{selected.add(b.dataset.add);render();update();
+  pool.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{released.delete(b.dataset.add);selected.add(b.dataset.add);render();update();
     document.getElementById('mySquad').scrollIntoView({behavior:'smooth',block:'start'})});
   bindPrices(pool);
   document.getElementById('playerNames').innerHTML=PLAYERS.map(pl=>'<option value="'+esc(pl.name)+'">').join('');
@@ -272,12 +296,12 @@ function update(save=true){
     ok?'הסגל מוכן ובתקציב, אפשר ליצור תמונה.':
     'הוצאתם $'+total.toFixed(1)+'M · מומלץ 15 עד 20 שחקנים.';
   document.getElementById('shareMsg').textContent=ok?'הסגל מוכן, צרו תמונה ושתפו בקבוצה.':'סגל של 15 עד 20 שחקנים בתוך התקציב יפתח את התמונה.';
-  try{localStorage.setItem('mn-squad-v3',JSON.stringify({selected:[...selected],prices:priceOverrides}));
+  try{localStorage.setItem('mn-squad-v3',JSON.stringify({selected:[...selected],released:[...released],prices:priceOverrides}));
       localStorage.setItem('mn-squad-budget',String(BUDGET))}catch(e){}
 }
 document.getElementById('searchInput').addEventListener('input',e=>{searchTerm=e.target.value.trim();render();update(false)});
-document.getElementById('resetBtn').onclick=()=>{selected.clear();currentIds().forEach(id=>selected.add(id));render();update()};
-document.getElementById('clearBtn').onclick=()=>{selected.clear();render();update()};
+document.getElementById('resetBtn').onclick=()=>{selected.clear();released.clear();currentIds().forEach(id=>selected.add(id));render();update()};
+document.getElementById('clearBtn').onclick=()=>{selected.forEach(id=>released.add(id));selected.clear();render();update()};
 const PRESETS=[{v:12,t:'$12M צנוע'},{v:15,t:'$15M'},{v:18.5,t:'$18.5M כמו היום'},{v:22,t:'$22M'},{v:26,t:'$26M'},{v:32,t:'$32M בעלים עשיר'}];
 function renderChips(){
   const box=document.getElementById('budgetChips');box.innerHTML='';
@@ -299,7 +323,7 @@ document.getElementById('cpBtn').onclick=()=>{
   if(!pl){pl={id:'c'+Date.now(),name:name,pos:pos,price:Math.round(price*10)/10,tag:'שחקן שלי',team:'הבחירה שלי',custom:true};
     PLAYERS.push(pl);
     try{localStorage.setItem('mn-squad-custom',JSON.stringify(PLAYERS.filter(p=>p.custom)))}catch(e){}}
-  selected.add(pl.id);render();update();
+  released.delete(pl.id);selected.add(pl.id);render();update();
   document.getElementById('cpName').value='';document.getElementById('cpPrice').value='';
   msg.textContent=name+' נכנס לסגל שלכם למעלה.';
 };
